@@ -132,7 +132,7 @@ Blurred view occlusion covers **view-level** occlusion on native Android Views a
 | Full-screen blur (`UXCamBlur`) | Whole-screen blur, as before |
 | WebView content occlusion | Solid rectangles |
 | Flutter / React Native occlusion rects | Solid rectangles |
-| Screens with `FLAG_SECURE` | Black frame |
+| Screens with `FLAG_SECURE` | Black frame, unless the app enables `allowSecureWindowCapture(true)` (SDK 3.13.0+); then the screen records normally and these occlusion rules apply |
 
 Dashboard rules (**App Settings → Video Recording Privacy**) are unaffected and keep their [priority order](https://developer.uxcam.com/docs/sensitive-data-occlusion#dashboard-only-rules-no-code) over SDK calls.
 

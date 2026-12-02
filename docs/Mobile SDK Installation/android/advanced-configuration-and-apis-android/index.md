@@ -64,7 +64,7 @@ val config = UXConfig.Builder("YOUR_APP_KEY")
     .enableVerboseLogging(false)                       // default: false
 
     // Security
-    .honorFlagSecure(false)                            // default: false
+    .allowSecureWindowCapture(false)                   // default: false (SDK 3.13.0+)
 
     // Environment filtering
     .environment(Environment.RELEASE)                  // ALPHA | BETA | RELEASE
@@ -87,7 +87,7 @@ UXConfig config = new UXConfig.Builder("YOUR_APP_KEY")
     .enableMultiSessionRecord(true)
     .enableCrashHandling(true)
     .enableIntegrationLogging(false)
-    .honorFlagSecure(false)
+    .allowSecureWindowCapture(false)
     .environment(Environment.RELEASE)
     .build();
 
@@ -104,10 +104,27 @@ UXCam.startWithConfiguration(config);
 | `enableCrashHandling` | `true` | Capture crash reports and link them to session replays |
 | `enableIntegrationLogging` | `false` | Print verbose SDK logs to Logcat for debugging |
 | `enableVerboseLogging` | `false` | Extra-detailed logging (use only when requested by support) |
-| `honorFlagSecure` | `false` | Respect Android's `FLAG_SECURE` window flag |
+| `allowSecureWindowCapture` | `false` | Record windows that use Android's `FLAG_SECURE` (for example, screens protected by app-shielding tools). Off: those screens record as black frames. On: they record like any other screen and your occlusion rules still apply, so mask sensitive views first. Android SDK 3.13.0+. See [Recording secure screens](#recording-secure-screens-flag_secure). |
 | `environment` | — | Filter sessions by build type: `ALPHA`, `BETA`, or `RELEASE` |
 | `occlusions` | `[]` | Pre-configured occlusion rules applied at SDK start |
 | `enableExperimentalForceQuitVideoRecovery` | `false` | **Experimental**: attempt to recover video data after force quit |
+
+## Recording secure screens (FLAG_SECURE)
+
+Apps (or app-shielding tools such as Promon Shield) can mark a window with `FLAG_SECURE` to block screenshots and screen recording. By default UXCam respects this: while a secure window is on screen, the replay shows a black frame. Session data (screens, events, gestures) is still recorded.
+
+From Android SDK 3.13.0 you can opt in to recording secure windows:
+
+```kotlin
+val config = UXConfig.Builder("YOUR_APP_KEY")
+    .allowSecureWindowCapture(true)
+    .build()
+UXCam.startWithConfiguration(config)
+```
+
+When enabled, secure screens are recorded like any other screen. **Nothing on them is hidden unless you mask it**, so add occlusion for sensitive views (card numbers, OTPs, balances) before you turn this on, with `occludeSensitiveView`, screen-level blur rules, or dashboard rules in **App Settings → Video Recording Privacy**.
+
+`honorFlagSecure()` is deprecated and has no effect; use `allowSecureWindowCapture` instead.
 
 > ⚠️ **Deprecated Methods**
 >
