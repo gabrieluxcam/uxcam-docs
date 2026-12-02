@@ -124,6 +124,24 @@ UXCamWidgetClassifier.registerInteractiveType(MyCustomToggle);
 
 Smart events label taps; they do not create custom events. To build funnels or recording rules on an action, log a [custom event](/docs/events-flutter).
 
+## Recording secure screens (Android, experimental)
+
+Apps, or app-shielding tools such as Promon Shield, can mark Android windows with `FLAG_SECURE` to block screenshots and screen recording. By default UXCam respects this: while a secure window is on screen, the replay shows a black frame. Session data (screens, events, gestures) is still recorded.
+
+From flutter_uxcam 2.10.4 (Android SDK 3.13.0) you can opt in to recording these windows:
+
+```dart
+FlutterUxConfig config = FlutterUxConfig(
+  userAppKey: "YOUR_APP_KEY",
+  enableSecureWindowCapture: true, // default: false
+);
+await FlutterUxcam.startWithConfiguration(config);
+```
+
+When enabled, secure screens record like any other screen. **Nothing on them is hidden unless you mask it**, so set up [occlusion](/docs/sensitive-data-occlusion-flutter) for sensitive data (card numbers, OTPs, balances) before you turn this on: wrap fields in `OccludeWrapper`, or blur whole screens from the SDK or from the dashboard.
+
+> ⚠️ **Experimental, Android only.** `enableSecureWindowCapture` has no effect on iOS, and it may change in a future release.
+
 ## Integration Patterns
 
 ### Singleton Configuration Manager
