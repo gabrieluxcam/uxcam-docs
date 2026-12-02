@@ -4,6 +4,7 @@
 - logging-custom-events
 - iframe-recording
 - shadow-dom-recording
+- javascript-errors
 - sdk-logs
 - configure-content-security-policy-csp
 - define-app-version-optional
