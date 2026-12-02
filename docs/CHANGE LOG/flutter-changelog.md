@@ -13,6 +13,9 @@ next:
 ---
 <br />
 
+### V. 2.10.4 - December 2, 2026
+
+* Updated iOS SDK to 3.12.0 and Android SDK to 3.13.0.
 ### V. 2.10.3 - October 14, 2026
 
 * Updated Android SDK to 3.11.3.
