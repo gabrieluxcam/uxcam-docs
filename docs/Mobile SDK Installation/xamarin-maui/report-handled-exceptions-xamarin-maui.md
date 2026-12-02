@@ -72,4 +72,4 @@ catch (Exception ex)
 
 > 🚧 Older versions
 >
-> Older versions (such as 1.1.1) only have the Android method that takes a `Java.Lang.Throwable`. Convert the exception with `Java.Lang.Throwable.FromException(ex)`, or update to 1.1.6.
+> Before 1.1.2, the Android method only takes a `Java.Lang.Throwable`. Convert the exception with `Java.Lang.Throwable.FromException(ex)`, or update the package.

@@ -22,7 +22,7 @@ Before diving into specific issues:
 - [ ] Visual Studio is updated to latest version
 - [ ] UXCam NuGet package is latest version
 - [ ] Valid UXCam app key is configured
-- [ ] iOS deployment target is 12.0+ / Android minSdkVersion is 21+
+- [ ] iOS deployment target is 12.0+ / Android minSdkVersion is 24+ (MAUI package)
 - [ ] Platform-specific initialization is correct
 
 ---
@@ -148,8 +148,12 @@ using Com.UXCam.Datamodel;
 
 ### .NET MAUI Initialization
 
+For MAUI, use the [UXCamDotNet](https://www.nuget.org/packages/UXCamDotNet) package and start UXCam once in `MauiProgram.cs`. The namespace is `Com.UXCam` on both platforms.
+
 **MauiProgram.cs:**
 ```csharp
+using Com.UXCam;
+
 public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
@@ -157,49 +161,40 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
 
-        // Platform-specific initialization happens in platform folders
+        UXCam.OptIntoVideoRecordings();
+        var config = new UXCamConfiguration("YOUR_APP_KEY")
+        {
+            EnableIntegrationLogging = true // testing only
+        };
+        UXCam.Start(config);
+
         return builder.Build();
     }
 }
 ```
 
-**Platforms/iOS/AppDelegate.cs:**
+> 🚧 `StartWithConfiguration` on iOS
+>
+> On iOS, `UXCam.StartWithConfiguration` requires a callback, so `UXCam.StartWithConfiguration(config)` does not compile in shared code. Use `UXCam.Start(config)`, or pass a callback: `UXCam.StartWithConfiguration(config, started => { })`.
+
+### Turn on integration logging
+
+Integration logging prints what the SDK does: whether it started, which app key it used, the server's answer, and the upload. Turn it on in test builds only.
+
 ```csharp
-using UXCam.Xamarin.iOS;
-
-[Register("AppDelegate")]
-public class AppDelegate : MauiUIApplicationDelegate
+var config = new UXCamConfiguration("YOUR_APP_KEY")
 {
-    protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
-
-    public override bool FinishedLaunching(UIApplication app, NSDictionary options)
-    {
-        UXCam.OptIntoVideoRecordings();
-        var config = new UXCamConfiguration("YOUR_APP_KEY");
-        UXCam.StartWithConfiguration(config);
-
-        return base.FinishedLaunching(app, options);
-    }
-}
+    EnableIntegrationLogging = true
+};
+UXCam.Start(config);
 ```
 
-**Platforms/Android/MainActivity.cs:**
-```csharp
-using Com.UXCam;
-using Com.UXCam.Datamodel;
+Then run the app, open a few screens, and send the app to the background. Read the logs:
 
-[Activity(MainLauncher = true)]
-public class MainActivity : MauiAppCompatActivity
-{
-    protected override void OnCreate(Bundle savedInstanceState)
-    {
-        base.OnCreate(savedInstanceState);
+- **Android:** Logcat, filtered by `UXCam` (`adb logcat | grep UXCam`)
+- **iOS:** the Xcode console or Console.app, lines starting with `[UXCam`
 
-        var config = new UXConfig.Builder("YOUR_APP_KEY").Build();
-        UXCam.StartWithConfiguration(config);
-    }
-}
-```
+If nothing appears, `UXCam.Start` is not running. If the app key is rejected, check it matches the app on your dashboard, including the region suffix (for example `-us`).
 
 ---
 
@@ -331,14 +326,15 @@ System.MissingMethodException: Method 'UXCam.StartWithKey' not found
 ```
 
 **Solution:**
-The API may have changed. Check the current method signature:
-```csharp
-// Old API
-UXCam.StartWithKey("YOUR_KEY");
+The API may have changed between package versions. Check the [changelog](/docs/xamarin-changelog). Recent changes in UXCamDotNet:
 
-// New API
+- **1.1.5 (Android):** `OptIntoVideoRecording()` / `OptOutOfVideoRecording()` are renamed `OptIntoVideoRecordings()` / `OptOutOfVideoRecordings()`.
+- **1.1.2 (Android):** `SetMultiSessionRecord` and `SetSessionProperty` are removed. Use `EnableMultiSessionRecord` on `UXCamConfiguration`.
+
+To start UXCam in shared MAUI code:
+```csharp
 var config = new UXCamConfiguration("YOUR_KEY");
-UXCam.StartWithConfiguration(config);
+UXCam.Start(config);
 ```
 
 ---
@@ -358,8 +354,9 @@ dotnet list package
 ```
 
 3. **Device logs:**
-   - iOS: Xcode console
+   - iOS: Xcode console (lines starting with `[UXCam`)
    - Android: `adb logcat | grep UXCam`
+   - With `EnableIntegrationLogging = true` on the configuration
 
 4. **Configuration:**
    - Initialization code
