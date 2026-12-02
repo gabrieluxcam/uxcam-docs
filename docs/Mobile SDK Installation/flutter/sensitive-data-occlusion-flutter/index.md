@@ -37,6 +37,8 @@ Sensitive information is hidden directly on the device by applying red boxes or 
 
 By default, Flutter does not enable occlusion out of the box. Developers need to use the `OccludeWrapper` class to occlude sensitive elements in their application.
 
+If your app records screens protected with `FLAG_SECURE` (for example by Promon Shield) using `enableSecureWindowCapture` (Android, experimental, flutter_uxcam 2.10.4+), those screens are no longer black in replays, so mask their sensitive data with the options below. See [Recording secure screens](/docs/advanced-configuration-and-apis#recording-secure-screens-android-experimental).
+
 ***
 
 # Flutter Occlusion Wrapper
