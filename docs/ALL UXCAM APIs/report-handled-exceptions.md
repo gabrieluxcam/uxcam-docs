@@ -12,7 +12,7 @@ next:
 ---
 > ❗️
 >
-> Handled exception reporting is available **only for  iOS, Android and Flutter apps**
+> Handled exception reporting is available for iOS, Android, Flutter, React Native and Xamarin / MAUI apps. For Xamarin / MAUI, see [Report Handled Exceptions (Xamarin / MAUI)](https://developer.uxcam.com/docs/report-handled-exceptions-xamarin-maui).
 >
 > Flutter SDK version must be 2.5.0 or above to support handled exceptions.
 
