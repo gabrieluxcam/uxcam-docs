@@ -18,11 +18,12 @@ Each error comes with its type, message and, when the browser provides one, its 
 
 Errors you catch yourself (`try` / `catch`), `console.error()` calls and errors thrown by browser extensions are not recorded. Flutter Web apps are not supported.
 
-## Turn it on
+## Availability
 
-There is nothing to install or change in your snippet. UXCam turns error capture on or off for each app.
+JavaScript error capture is **on by default for all web apps**. There is nothing to install or change in your snippet.
 
-To enable it for your app, contact [team@uxcam.com](mailto:team@uxcam.com).
+* **Where to see errors:** in the Tara dashboard at [tara.uxcam.com](https://tara.uxcam.com), under **Stability**. If you are still on the old dashboard (app.uxcam.com), switch to Tara to use the full feature.
+* **Turning it off:** a setting to control error capture yourself is coming soon. Until then, contact [team@uxcam.com](mailto:team@uxcam.com) to turn it off for an app.
 
 ## Check that it works
 
@@ -34,7 +35,7 @@ setTimeout(() => { throw new Error('UXCam test error'); }, 0);
 ```
 
 3. Close the tab and wait for the session to upload.
-4. In the dashboard, open **Stability** and look for `UXCam test error`.
+4. In the [Tara dashboard](https://tara.uxcam.com), open **Stability** and look for `UXCam test error`.
 
 ## What we hide
 
