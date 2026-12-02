@@ -13,6 +13,32 @@ next:
 ---
 ### MAUI
 
+#### V. 1.1.6 (October 16, 2026)
+
+* Updated Android SDK to 3.11.3 and iOS SDK to 3.11.1
+* New: `EnableImprovedWebViewCapture` option on `UXCamConfiguration` (Android and iOS)
+
+#### V. 1.1.5 (September 18, 2026)
+
+* Updated Android SDK to 3.11.0 and iOS SDK to 3.11.0
+* New (iOS): `OptIntoVideoRecordings()`, `OptOutOfVideoRecordings()` and the `OptInVideoRecordingStatus` property
+* Changed (Android): `OptIntoVideoRecording()` and `OptOutOfVideoRecording()` are renamed `OptIntoVideoRecordings()` and `OptOutOfVideoRecordings()`, so the same call works on both platforms
+
+#### V. 1.1.4 (July 14, 2026)
+
+* Updated Android SDK to 3.10.6 and iOS SDK to 3.8.4
+
+#### V. 1.1.3 (March 19, 2026)
+
+* Updated Android SDK to 3.8.14 and iOS SDK to 3.7.11
+
+#### V. 1.1.2 (January 28, 2026)
+
+* Updated Android SDK to 3.8.11 and iOS SDK to 3.7.8
+* New (Android): `ReportExceptionEvent(Exception)` and `ReportExceptionEvent(Exception, Dictionary<string, object>)` take a .NET exception directly
+* New (Android): `ReportBugEvent`, `PendingUploads()`, `GetSdkVersionInfo()` and `SetUserProperty(string, float)`
+* Removed (Android): `SetMultiSessionRecord` and `SetSessionProperty` (both remain on iOS). For multi-session recording, set `EnableMultiSessionRecord` on `UXCamConfiguration`
+
 #### V. 1.1.1 (December 30, 2025)
 
 * Updated iOS to 3.7.5 and Android to 3.8.7

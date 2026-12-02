@@ -59,9 +59,9 @@ Additional custom user properties help you group sessions, users, or events base
 void UXCam.SetUserProperty(string propertyName, string value)
     
 //Example
-UXCam.setUserProperty("role","your-role")
-UXCam.setUserProperty("subscription_type","premium")
-UXCam.setUserProperty("company_name","your-company")
+UXCam.SetUserProperty("role", "your-role");
+UXCam.SetUserProperty("subscription_type", "premium");
+UXCam.SetUserProperty("company_name", "your-company");
 ```
 
 **API Parameters:**

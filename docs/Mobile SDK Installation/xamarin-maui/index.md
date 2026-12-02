@@ -26,7 +26,7 @@ With a complete UXCam integration, you'll be able to track user journeys, analyz
 Please download the latest Xamarin UXCam component from here\
 For reference on including a component into your project visit here.
 
-<GitHubCallout type="important"> 📘 If you're implementing the SDK using .NET MAUI instead of regular Xamarin, you'll have to download the package from [this link](https://www.nuget.org/packages/UXCamDotNet/1.0.1)     instead, all other implementation steps are identical as seen below.</GitHubCallout>
+<GitHubCallout type="important"> 📘 If you're implementing the SDK using .NET MAUI instead of regular Xamarin, install the [UXCamDotNet](https://www.nuget.org/packages/UXCamDotNet) package from NuGet (latest: 1.1.6) instead. All other implementation steps are identical as seen below.</GitHubCallout>
 
 1. Import the UXCam agent header at the top of your MauiProgram.cs
 
@@ -42,6 +42,10 @@ var configuration = new UXCamConfiguration("YOUR_APP_KEY");
 
 UXCam.Start(configuration);
 ```
+
+Use `UXCam.Start(configuration)` in shared code. `UXCam.StartWithConfiguration` also works, but on iOS it requires a callback: `UXCam.StartWithConfiguration(configuration, started => { })`.
+
+3. Check the integration: run the app, open a few screens, then send the app to the background. The session appears on the dashboard shortly after. While testing, set `EnableIntegrationLogging = true` on the configuration to see what the SDK does in the device logs (see [Troubleshooting](/docs/troubleshooting-xamarin#turn-on-integration-logging)).
 
 <GitHubCallout type="note">Done! Your MAUI app should now have the SDK installed and ready to record some sessions. Please check our following pages for information on screens, properties, and privacy.</GitHubCallout>
 

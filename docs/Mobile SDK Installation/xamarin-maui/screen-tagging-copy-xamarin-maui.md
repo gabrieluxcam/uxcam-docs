@@ -31,11 +31,10 @@ By default, UXCam automatically tags screens as they are presented. However, you
 To enable (default) or disable automatic tagging during SDK initialization, use the following code:
 
 ```csharp Xamarin - MAUI
-// Configuration Example for Xamarin
-UXCamConfiguration configuration = new UXCamConfiguration(
-    userAppKey: "userAppKey",
-    enableAutomaticScreenNameTagging: false // default is true
-);
+var configuration = new UXCamConfiguration("YOUR_APP_KEY")
+{
+    EnableAutomaticScreenNameTagging = false // default is true
+};
 ```
 
 ## Manual Screen Tagging - For In-Depth Customization
