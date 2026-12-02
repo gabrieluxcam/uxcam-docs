@@ -4,6 +4,7 @@
 - logging-custom-events
 - iframe-recording
 - shadow-dom-recording
+- record-stylesheets
 - javascript-errors
 - sdk-logs
 - configure-content-security-policy-csp
