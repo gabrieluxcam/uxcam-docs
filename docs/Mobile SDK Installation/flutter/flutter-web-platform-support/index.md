@@ -75,7 +75,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 
 if (!kIsWeb) {
-  FlutterUxcam.optIntoVideoRecordings();
+  FlutterUxcam.optIntoVideoRecording();
   // other mobile-only APIs...
 }
 ```

@@ -25,6 +25,8 @@ Let's assume you have a login form with two input fields for username and passwo
 
 In the example above, we added the `uxcam-occlude` class to both input fields. Now, UXCam will hide these fields in the recorded sessions, ensuring sensitive information remains confidential.
 
+Password inputs (`<input type="password">`) are hidden automatically, with or without the class. In the default web view mode, elements inside iframes are not hidden: if a sensitive form sits in an iframe, hide the whole web view with `UXCam.occludeSensitiveView(webView)`.
+
 ### Step 3: Verify Occlusion in Recordings
 
 After implementing the `uxcam-occlude` class in your webview, it's crucial to verify that the occlusion is working as expected. You can do this by recording test sessions and reviewing the recordings.

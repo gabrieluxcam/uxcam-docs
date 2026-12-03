@@ -150,7 +150,7 @@ Hide sensitive content in recordings.
 
 ```swift
 // iOS
-UXCam.occlude(sensitiveView)
+UXCam.occludeSensitiveView(sensitiveView)
 UXCam.occludeAllTextFields(true)
 ```
 ```kotlin
@@ -172,20 +172,20 @@ Manage user consent for recording.
 | Method | Description |
 |--------|-------------|
 | `optOutOverall()` | Stop all recording for this user |
-| `optIn()` | Resume recording (if previously opted out) |
-| `optOutStatus()` | Check if user has opted out |
+| `optInOverall()` | Resume recording (if previously opted out) |
+| `optInOverallStatus()` | Check if recording is allowed (`false` = opted out) |
 
 ```swift
 // iOS
 UXCam.optOutOverall()
-let isOptedOut = UXCam.optOutStatus()
-UXCam.optIn()
+let isOptedOut = !UXCam.optInOverallStatus()
+UXCam.optInOverall()
 ```
 ```kotlin
 // Android
 UXCam.optOutOverall()
-val isOptedOut = UXCam.optOutStatus()
-UXCam.optIn()
+val isOptedOut = !UXCam.optInOverallStatus()
+UXCam.optInOverall()
 ```
 
 <Card title="Opt-In/Out Guide" href="/docs/opt-in-opt-out" icon="fa-solid fa-toggle-on">
