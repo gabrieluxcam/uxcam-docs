@@ -93,9 +93,9 @@ if (!hasConsent) {
   bool userConsent = await showConsentDialog();
   
   if (userConsent) {
-    FlutterUxcam.optIntoVideoRecordings();
+    FlutterUxcam.optIntoVideoRecording();
   } else {
-    FlutterUxcam.optOutOfVideoRecordings();
+    FlutterUxcam.optOutOfVideoRecording();
   }
 }
 ```

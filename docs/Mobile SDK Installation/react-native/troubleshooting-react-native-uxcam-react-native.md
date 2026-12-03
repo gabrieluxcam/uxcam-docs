@@ -440,25 +440,26 @@ const debugPrivacyProtection = () => {
   // Test blur
   const testBlur = () => {
     console.log('Testing blur...');
-    RNUxcam.applyBlur({ 
+    RNUxcam.applyOcclusion({
+      type: OcclusionType.Blur,
       blurRadius: 20, // High radius for visibility
       hideGestures: false 
     });
     
     setTimeout(() => {
       console.log('Removing test blur...');
-      RNUxcam.removeBlur();
+      RNUxcam.removeOcclusion({ type: OcclusionType.Blur });
     }, 3000);
   };
   
   // Test text field occlusion
   const testTextFields = () => {
     console.log('Testing text field occlusion...');
-    RNUxcam.occludeAllTextFields();
+    RNUxcam.occludeAllTextFields(true);
     
     setTimeout(() => {
       console.log('Removing text field occlusion...');
-      RNUxcam.stopOccludingAllTextFields();
+      RNUxcam.occludeAllTextFields(false);
     }, 3000);
   };
   

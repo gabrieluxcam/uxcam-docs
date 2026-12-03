@@ -157,7 +157,7 @@ RNUxcam.startWithConfiguration(configuration);
 
 | Issue | Cause | Fix |
 |-------|-------|-----|
-| Overlay shows but gestures still visible | `hideGestures` defaulted to `false` | Set `hideGestures: true` |
+| Overlay shows but gestures still visible | `hideGestures` set to `false` (default is `true`) | Set `hideGestures: true` |
 | Text inputs still visible | Custom component wrapping `TextInput` | Use `occludeSensitiveView(ref)` manually |
 | Occlusion not applying | Screen names don't match dashboard rules | Verify screen names match exactly |
 | WebView leaks card numbers | WebView content not protected | See [WebView Occlusion guide](/docs/occlude-pii-data-within-webviews-2-react-native) |

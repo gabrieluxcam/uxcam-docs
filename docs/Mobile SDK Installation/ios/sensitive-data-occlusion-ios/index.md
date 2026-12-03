@@ -32,7 +32,7 @@ Good privacy practices are **non‑negotiable**—especially under GDPR, CCPA an
 
 | Platform    | Occluded out of the box                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------ |
-| **UIKit**   | `UITextField` with `UITextContentType` of `password`, `creditCardNumber`, `newPassword`, `oneTimeCode` |
+| **UIKit**   | `UITextField` and `UITextView` with `isSecureTextEntry`, or content type `password`, `creditCardNumber`, `newPassword`, `oneTimeCode` |
 | **SwiftUI** | Any `TextField` or `SecureField` wrapped in `.uxcamOcclude()`                                          |
 
 No code required—these never reach UXCam servers.
@@ -74,7 +74,8 @@ UXCam.applyOcclusion(yellow) // UIKit
 ### Blur with custom radius
 
 ```swift
-let blur = UXCamBlurSetting(radius: 6, hideGestures: false)
+let blur = UXCamBlurSetting(radius: 6)
+blur.hideGestures = false
 UXCam.applyOcclusion(blur)
 ```
 
@@ -152,7 +153,7 @@ var body: some View {
 
 | Issue                                    | Cause                               | Fix                                    |
 | ---------------------------------------- | ----------------------------------- | -------------------------------------- |
-| Overlay shows but gestures still visible | `hideGestures` defaulted to `false` | Set `hideGestures = true`              |
+| Overlay shows but gestures still visible | `hideGestures` set to `false` (default is `true`) | Set `hideGestures = true` |
 | Blur only on some devices                | `radius` too low on @3x screens     | Use ≥ 5 or switch to overlay           |
 | Text inputs still visible                | Custom `UITextField` subclass       | Call `uxcamOcclude()` manually         |
 | WebView leaks card numbers               | Bridge not injected                 | See *Sensitive Data in WebViews* guide |

@@ -68,7 +68,7 @@ FlutterUxcam.applyOcclusion(overlay);
 FlutterUxcam.removeOcclusion(overlay);
 ```
 ```javascript React Native
-const overlay = { type: UXCamOcclusionType.Overlay, color: 0xff00ee, hideGestures: true };
+const overlay = { type: OcclusionType.Overlay, color: 0xff00ee, hideGestures: true };
 RNUxcam.applyOcclusion(overlay);
 RNUxcam.removeOcclusion(overlay);
 ```
@@ -99,7 +99,7 @@ Blurs the screen while preserving layout visibility. Useful for maintaining cont
 
 ```java Android
 UXCamBlur blur = new UXCamBlur.Builder()
-    .blurRadius(10)  // default 20
+    .blurRadius(10)  // default 10
     .withoutGesture(false)
     .build();
 UXCam.applyOcclusion(blur);
@@ -114,7 +114,7 @@ FlutterUXBlur blur = FlutterUXBlur(blurRadius: 10, blurType: BlurType.gaussian);
 FlutterUxcam.applyOcclusion(blur);
 ```
 ```javascript React Native
-const blur = { type: UXCamOcclusionType.Blur, blurRadius: 20, hideGestures: true };
+const blur = { type: OcclusionType.Blur, blurRadius: 20, hideGestures: true };
 RNUxcam.applyOcclusion(blur);
 ```
 ```swift SwiftUI
@@ -141,7 +141,7 @@ UXCam.applyOcclusion({ type: 3, blurRadius: 20 });
 Hides all text input fields on screen.
 
 ```java Android
-UXCam.applyOcclusion(new UXCamOccludeAllTextFields());
+UXCam.applyOcclusion(new UXCamOccludeAllTextFields.Builder().build());
 ```
 ```swift iOS
 UXCam.applyOcclusion(UXCamOccludeAllTextFields())
@@ -150,7 +150,7 @@ UXCam.applyOcclusion(UXCamOccludeAllTextFields())
 Not supported - use OccludeWrapper instead
 ```
 ```javascript React Native
-RNUxcam.applyOcclusion({ type: UXCamOcclusionType.OccludeAllTextFields });
+RNUxcam.applyOcclusion({ type: OcclusionType.OccludeAllTextFields });
 ```
 ```swift SwiftUI
 UXCamCore.applyOcclusion(OccludeAllTextFields())

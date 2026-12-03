@@ -76,7 +76,7 @@ occlusion: {
 
 // Example  
 // Input: http://www.uxcam.com/query?product=shoes&userId=321  
-// Output:http://www.uxcam.com/query?product=_occluded_&userId=_occluded
+// Output:http://www.uxcam.com/query?product=__occluded__&userId=__occluded__
 ```
 
 **Occluding URLs**\

@@ -33,7 +33,7 @@ UXCam is designed with privacy at its core. This guide explains our data handlin
 ### What UXCam Does NOT Collect
 
 - Audio or voice recordings
-- Keyboard input (actual characters typed)
+- Keystrokes. Text typed into a field you haven't masked is still visible in the replay.
 - Location data (unless you explicitly send it)
 - Biometric data
 - Data from other apps
@@ -48,15 +48,19 @@ UXCam provides automatic protection for common sensitive data:
 
 All standard password input fields are automatically occluded:
 - `<input type="password">` (Web)
-- `android:inputType="textPassword"` (Android)
+- `android:inputType="textPassword"` (Android `EditText`; Jetpack Compose fields need [`occludeSensitiveComposable`](/docs/jetpack-compose-occlussion-android))
 - `UITextField` with `isSecureTextEntry` (iOS)
+
+Flutter text fields are not occluded automatically: wrap them in `OccludeWrapper`.
 
 ### Sensitive Form Fields
 
-Fields marked as sensitive are automatically detected and masked:
-- Credit card inputs
-- Social security fields
-- Common PII field patterns
+Card and one-time-code fields are hidden only when the field says what it is:
+- Web: a `name` or `autocomplete` containing `cc-` (web also masks email and phone fields by default)
+- Android 8+: a credit card or OTP autofill hint
+- iOS: content type `.creditCardNumber` or `.oneTimeCode`
+
+Nothing is detected by pattern. Mask SSN, tax ID and other personal data yourself.
 
 <GitHubCallout type="note">Automatic detection is not exhaustive. Always verify sensitive data is properly occluded in your specific implementation.</GitHubCallout>
 
@@ -78,7 +82,7 @@ UXCam.occludeSensitiveScreen(true)
 
 ```swift
 // iOS - Hide a specific view
-UXCam.occlude(sensitiveView, isBlurred: true)
+UXCam.occludeSensitiveView(sensitiveView, style: UXViewOcclusionStyle.blur) // SDK 3.12.0+
 
 // Or hide all subviews of type
 UXCam.occludeAllTextFields(true)
@@ -95,10 +99,10 @@ Completely stop recording for users who don't consent:
 UXCam.optOutOverall();
 
 // Check opt-out status
-const isOptedOut = await UXCam.optOutStatus();
+const isOptedOut = !(await UXCam.optInOverallStatus());
 
 // Opt back in
-UXCam.optIn();
+UXCam.optInOverall();
 ```
 
 ### Recording Control

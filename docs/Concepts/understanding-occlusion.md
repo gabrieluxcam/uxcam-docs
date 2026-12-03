@@ -110,26 +110,33 @@ import com.uxcam.UXCam
 UXCam.occludeSensitiveView(sensitiveView)
 
 // Remove occlusion
-UXCam.unoccludeSensitiveView(sensitiveView)
+UXCam.unOccludeSensitiveView(sensitiveView)
 
 // Entire screen
 UXCam.occludeSensitiveScreen(true)
 
-// With blur (instead of solid)
+// With blur (SDK 3.12.1+)
+UXCam.occludeSensitiveView(view, ViewOcclusionStyle.BLUR)
+
+// Hide and ignore taps on it
 UXCam.occludeSensitiveViewWithoutGesture(view)
 ```
 
 **Jetpack Compose:**
 
+Needs the `uxcam-ktx` artifact. See [Jetpack Compose Occlusion](/docs/jetpack-compose-occlussion-android).
+
 ```kotlin
-import com.uxcam.compose.UXCamOcclude
+import com.uxcam.UXCamKt
 
 @Composable
 fun PaymentScreen() {
-    UXCamOcclude {
-        // Everything in here is occluded
-        CreditCardInput()
-    }
+    val view = LocalView.current
+    CreditCardInput(
+        modifier = Modifier.onGloballyPositioned { coords ->
+            UXCamKt.occludeSensitiveComposable("card", view, coords)
+        }
+    )
 }
 ```
 
@@ -139,13 +146,13 @@ fun PaymentScreen() {
 import UXCam
 
 // Single view
-UXCam.occlude(sensitiveView)
+UXCam.occludeSensitiveView(sensitiveView)
 
-// With blur
-UXCam.occlude(sensitiveView, withBlur: true)
+// With blur (SDK 3.12.0+)
+UXCam.occludeSensitiveView(sensitiveView, style: UXViewOcclusionStyle.blur)
 
 // Remove occlusion
-UXCam.unocclude(sensitiveView)
+UXCam.unOccludeSensitiveView(sensitiveView)
 
 // All text fields
 UXCam.occludeAllTextFields(true)
@@ -190,29 +197,30 @@ RNUxcam.occludeSensitiveView(viewRef);
 import 'package:flutter_uxcam/flutter_uxcam.dart';
 
 // Using wrapper widget
-UxcamOccludeWrapper(
+OccludeWrapper(
   child: CreditCardInput(),
 )
 
 // Screen-level
 FlutterUxcam.occludeSensitiveScreen(true);
-
-// By widget key
-FlutterUxcam.occludeSensitiveView(sensitiveViewKey);
 ```
 
 ### Web
 
-```javascript
-// By element
-uxcam('occlude', document.getElementById('credit-card'));
+```html
+<!-- By element -->
+<div id="credit-card" data-uxc="mask">...</div>
 
-// By CSS selector
-uxcam('occlude', '.sensitive-data');
-
-// Remove occlusion
-uxcam('unocclude', document.getElementById('credit-card'));
+<!-- Show part of a masked area again -->
+<span data-uxc="unmask">...</span>
 ```
+
+```javascript
+// By CSS selector, in the snippet options
+occlusion: { mask: ['.sensitive-data'], unmask: ['.menu'] }
+```
+
+See [Occlusion - Hide Sensitive Data](/docs/occlusion-hide-sensitive-data).
 
 ---
 
@@ -223,8 +231,8 @@ UXCam automatically occludes common sensitive fields:
 | Field Type | Auto-Occluded |
 |------------|---------------|
 | Password inputs | Yes |
-| Credit card fields (detected) | Yes |
-| SSN/Tax ID fields (detected) | Yes |
+| Credit card fields | Only when marked as card fields ([details](/docs/privacy-and-compliance)) |
+| SSN/Tax ID fields | **No** - manual required |
 | Generic text inputs | **No** - manual required |
 | Labels/text views | **No** - manual required |
 
@@ -239,15 +247,12 @@ You can configure occlusion rules when starting the SDK:
 ### Android
 
 ```kotlin
-val occlusion = UXCamOcclusion.Builder()
-    .withoutGesture(true)  // Also hide touch indicators
-    .screens(listOf(
-        UXCamOccludeAllTextFields.occludeAllTextFields()
-    ))
+val textFields = UXCamOccludeAllTextFields.Builder()
+    .screens(listOf("Checkout", "Profile"))  // optional, all screens by default
     .build()
 
 val config = UXConfig.Builder("YOUR_KEY")
-    .occlusions(listOf(occlusion))
+    .occlusions(listOf(textFields))
     .build()
 
 UXCam.startWithConfiguration(config)
@@ -285,7 +290,7 @@ webView.evaluateJavascript("""
 
 ```swift
 // Occlude entire WebView
-UXCam.occlude(webView)
+UXCam.occludeSensitiveView(webView)
 
 // CSS injection approach
 let css = ".sensitive { filter: blur(10px); }"
