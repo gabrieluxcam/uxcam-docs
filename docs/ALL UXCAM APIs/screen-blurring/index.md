@@ -86,7 +86,7 @@ UXCam.applyOcclusion({ type: UXCamOcclusionType.Overlay, color: 0xff00ee });
 **Parameters:**
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | Color | Overlay color. iOS only: on Android full-screen overlays are always red |
+| `color` | Color | Overlay color |
 | `hideGestures` / `withoutGesture` | Boolean | Hide gesture recording (default: true) |
 | `screens` | List | Apply to specific screens only |
 | `excludeMentionedScreens` | Boolean | If true, apply to all screens *except* listed ones |
