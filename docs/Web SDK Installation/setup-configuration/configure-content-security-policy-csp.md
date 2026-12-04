@@ -16,8 +16,6 @@ If your website has a Content Security Policy (CSP), add UXCam to it. Otherwise 
 | `default-src` | `https://*.uxcam.com wss://*.uxcam.com`, if your policy has no `script-src` or no `connect-src` |
 | `worker-src` | `blob:` (Flutter web apps only). If you have no `worker-src`, add it to `script-src`. |
 
-`*.uxcam-storage.com` is no longer used. If you already allow it, you can leave it.
-
 Example:
 
 ```
