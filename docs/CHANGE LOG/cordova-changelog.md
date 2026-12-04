@@ -13,6 +13,9 @@ next:
 ---
 ### Cordova
 
+### V. 3.8.6 - December 4, 2026
+
+- Updated iOS SDK to 3.12.0 and Android SDK to 3.13.0.
 ### V. 3.8.5 - October 13, 2026
 
 - Updated iOS SDK to 3.11.1 and Android SDK to 3.11.2.
