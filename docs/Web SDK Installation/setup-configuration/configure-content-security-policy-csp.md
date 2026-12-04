@@ -16,6 +16,8 @@ If your website has a Content Security Policy (CSP), add UXCam to it. Otherwise 
 | `default-src` | `https://*.uxcam.com wss://*.uxcam.com`, if your policy has no `script-src` or no `connect-src` |
 | `worker-src` | `blob:` (Flutter web apps only). If you have no `worker-src`, add it to `script-src`. |
 
+`*.uxcam-storage.com` is no longer used. If you already allow it, you can leave it.
+
 Example:
 
 ```
@@ -38,12 +40,15 @@ If your CSP lists only `wss://websdk.uxcam.com` and `https://websdk-recording.ux
 
 List every host below. Use `https://*.uxcam.com` if you can, because hosts can change.
 
-| Host | Directive |
-|---|---|
-| `https://websdk-recording.uxcam.com` | `script-src`, `connect-src` |
-| `https://verify.uxcam.com` (US), `https://verify-eu.uxcam.com` (EU) | `connect-src` |
-| `wss://websdk.uxcam.com` (US), `wss://websdk-eu.uxcam.com` (EU) | `connect-src` |
-| `https://chunk-data-us-east-1.uxcam.com` (US), `https://chunk-data-eu-west-1.uxcam.com` (EU) | `connect-src` |
+Your region is in your app key (`-us`, `-eu` or `-ae`).
+
+| Purpose | Directive | US | EU | AE |
+|---|---|---|---|---|
+| SDK script | `script-src` | `https://websdk-recording.uxcam.com` | same | same |
+| Verify | `connect-src` | `https://verify.uxcam.com` | `https://verify-eu.uxcam.com` | `https://verify-ae.uxcam.com` |
+| Recording | `connect-src` | `wss://websdk.uxcam.com` | `wss://websdk-eu.uxcam.com` | `wss://websdk-ae.uxcam.com` |
+| SDK logs | `connect-src` | `https://websdk.uxcam.com` | `https://websdk-eu.uxcam.com` | `https://websdk-ae.uxcam.com` |
+| Upload | `connect-src` | `https://chunk-data-us-east-1.uxcam.com` | `https://chunk-data-eu-west-1.uxcam.com` | not used |
 
 ## Check your setup
 
