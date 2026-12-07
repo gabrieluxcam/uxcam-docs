@@ -38,12 +38,18 @@ If your CSP lists only `wss://websdk.uxcam.com` and `https://websdk-recording.ux
 
 List every host below. Use `https://*.uxcam.com` if you can, because hosts can change.
 
-| Host | Directive |
-|---|---|
-| `https://websdk-recording.uxcam.com` | `script-src`, `connect-src` |
-| `https://verify.uxcam.com` (US), `https://verify-eu.uxcam.com` (EU) | `connect-src` |
-| `wss://websdk.uxcam.com` (US), `wss://websdk-eu.uxcam.com` (EU) | `connect-src` |
-| `https://chunk-data-us-east-1.uxcam.com` (US), `https://chunk-data-eu-west-1.uxcam.com` (EU) | `connect-src` |
+Your region is in your app key (`-us` or `-eu`).
+
+| Purpose | Directive | US | EU |
+|---|---|---|---|
+| SDK script | `script-src` | `https://websdk-recording.uxcam.com` | same |
+| Verify | `connect-src` | `https://verify.uxcam.com` | `https://verify-eu.uxcam.com` |
+| Verify, dynamic hosts | `connect-src` | `https://*.us.verifysession.uxcam.com` | `https://*.eu.verifysession.uxcam.com` |
+| Recording | `connect-src` | `wss://websdk.uxcam.com` | `wss://websdk-eu.uxcam.com` |
+| SDK logs | `connect-src` | `https://websdk.uxcam.com` | `https://websdk-eu.uxcam.com` |
+| Upload | `connect-src` | `https://chunk-data-us-east-1.uxcam.com` | `https://chunk-data-eu-west-1.uxcam.com` |
+
+For the dynamic verify hosts, `https://*.verifysession.uxcam.com` covers all regions in one entry.
 
 ## Check your setup
 
