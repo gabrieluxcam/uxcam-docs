@@ -13,6 +13,9 @@ next:
 ---
 ### Kotlin Multiplatform
 
+### V. 1.0.2 (December 8, 2026)
+
+- Updated the bundled iOS and Android SDKs.
 ### V. 1.0.1 (October 16, 2026)
 
 - Fixed the Swift Package Manager manifest to resolve an integration issue for iOS-side KMP consumers.
