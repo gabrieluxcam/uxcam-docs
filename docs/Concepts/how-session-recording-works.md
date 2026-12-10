@@ -94,7 +94,7 @@ Captures screen structure as wireframes without actual content.
 - Still shows layout, navigation, and interactions
 
 **How it is enabled:**
-Schematic recording is not switched on with an SDK call. It is a setting of your app on the UXCam side, not something the SDK enables in code. If you need it and can't find the option in your dashboard, contact UXCam support. `optIntoVideoRecordings()` does something different: it opts a device into video recording.
+Schematic recording is not switched on with an SDK call. It is a setting of your app on the UXCam side, not something the SDK enables in code. If you need it, contact UXCam support. `optIntoVideoRecordings()` does something different: it opts a device into video recording.
 
 ### Full Recording
 

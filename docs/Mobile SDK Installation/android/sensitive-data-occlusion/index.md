@@ -164,7 +164,7 @@ UXCam.occludeSensitiveView(cardInput);
 
 *Effect:* Only the card box is hidden; the rest of the screen is visible, so you can still diagnose flow problems.
 
-To blur that view instead of covering it with a solid box, or to change the box colour, see [Blurred View Occlusion](https://developer.uxcam.com/docs/blurred-view-occlusion-android) (SDK v3.11.2+).
+To blur that view instead of covering it with a solid box (SDK v3.11.2+), or to change the box colour (SDK v3.12.1+), see [Blurred View Occlusion](https://developer.uxcam.com/docs/blurred-view-occlusion-android).
 
 ***
 
