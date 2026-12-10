@@ -2,7 +2,7 @@
 title: Blurred View Occlusion
 excerpt: Blur occluded views instead of covering them with a solid rectangle
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Blurred View Occlusion - UXCam Android SDK
   description: Render view-level occlusions as a blur of the view's own pixels instead of a solid rectangle, per view or session-wide, on the UXCam Android SDK.
@@ -176,7 +176,7 @@ Blurring does more work per frame than painting a rectangle, but regions are dow
 Yes, from SDK v3.12.1: pass `ViewOcclusionStyle.blur(radius)` to `occludeSensitiveView`. On v3.11.2 to v3.12.0 the radius is one session-wide setting (`sensitiveViewBlurRadius`).
 
 **Which SDKs support this?**
-Android native (Views and Jetpack Compose occlusion) from v3.11.2, with custom radius and colour from v3.12.1. The iOS SDK has an equivalent per-view style from v3.12.0 (see the iOS *Mask PII & Sensitive Content* page). WebView, Flutter and React Native view occlusion keep the solid style for now.
+Android native (Views and Jetpack Compose occlusion) from v3.11.2, with custom radius and colour from v3.12.1. The iOS SDK has an equivalent per-view style from v3.12.0 (see [Mask PII & Sensitive Content for iOS](https://developer.uxcam.com/docs/sensitive-data-occlusion-ios)). WebView, Flutter and React Native view occlusion keep the solid style for now.
 
 ---
 
