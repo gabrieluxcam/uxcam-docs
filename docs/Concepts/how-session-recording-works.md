@@ -93,11 +93,8 @@ Captures screen structure as wireframes without actual content.
 - Smaller data sizes
 - Still shows layout, navigation, and interactions
 
-**Enable with:**
-```javascript
-// This is required for iOS and Android to enable recordings
-UXCam.optIntoVideoRecordings();
-```
+**How it is enabled:**
+Schematic recording is not switched on with an SDK call. It is a setting of your app on the UXCam side, not something the SDK enables in code. If you need it and can't find the option in your dashboard, contact UXCam support. `optIntoVideoRecordings()` does something different: it opts a device into video recording.
 
 ### Full Recording
 
