@@ -101,12 +101,12 @@ FlutterUxcam.removeOcclusion(overlay);  // stop masking
 > * `excludeMentionedScreens` is ignored here. To mask every screen except some, set the rule at start.
 > * `removeOcclusion` removes every mask of that type that was added with `applyOcclusion` (all overlays, or all blurs), not only the one you pass.
 
-### Hide the screen the user is on
+### Turn hiding on and off from your code
 
-When you can't name the screen in a rule, hide the recording from a point in your code and show it again later.
+When you can't name the screen in a rule, turn hiding on when the user enters the sensitive screen and off when they leave it. While it is on, the recording is hidden on every screen, so remember to turn it off.
 
 ```dart
-FlutterUxcam.occludeSensitiveScreen(true);   // hide from now on
+FlutterUxcam.occludeSensitiveScreen(true);   // hide until turned off
 FlutterUxcam.occludeSensitiveScreen(false);  // show again
 ```
 

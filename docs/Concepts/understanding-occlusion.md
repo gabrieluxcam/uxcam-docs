@@ -101,7 +101,7 @@ Place a colored rectangle over sensitive areas.
 
 ## Set It Up
 
-The code for each platform lives on that platform's page, so there is one place to keep it correct. Each guide covers hiding single views, hiding or blurring screens, and setting rules when the SDK starts.
+The code for each platform lives on that platform's page, so there is one place to keep it correct.
 
 | Platform | Guide |
 |----------|-------|
