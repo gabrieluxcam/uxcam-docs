@@ -57,7 +57,7 @@ Run the app once with full UXCam recording enabled, and go through all user flow
 | Helper class                       | Masks …                            | Keeps gestures? | When to choose                                                 |
 | ---------------------------------- | ---------------------------------- | --------------- | -------------------------------------------------------------- |
 | `UXCamAITextOcclusion`             | Any on-screen text                 | Optional        | You don’t know every field beforehand or the UI keeps changing |
-| `UXCamOverlay`                     | Solid colour (red by default)      | Optional        | You must *fully* cover PII and don’t care about screen context |
+| `UXCamOverlay`                     | Solid red cover (colour is fixed)  | Optional        | You must *fully* cover PII and don’t care about screen context |
 | `UXCamBlur`                        | Adjustable Gaussian blur (1-25)    | Optional        | You need to see layout & movement, but not the actual data     |
 | `UXCamOccludeAllTextFields`        | Every `EditText` on chosen screens | Always keeps    | Quick win if all PII sits in text fields                       |
 | `UXCam.occludeSensitiveView(view)` | One specific `View`                | Inherits        | Granular—ideal for a single card-number box                    |

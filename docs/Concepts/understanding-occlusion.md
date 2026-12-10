@@ -115,7 +115,7 @@ UXCam.unOccludeSensitiveView(sensitiveView)
 // Entire screen
 UXCam.occludeSensitiveScreen(true)
 
-// With blur (SDK 3.12.1+)
+// With blur (SDK 3.11.2+)
 UXCam.occludeSensitiveView(view, ViewOcclusionStyle.BLUR)
 
 // Hide and ignore taps on it

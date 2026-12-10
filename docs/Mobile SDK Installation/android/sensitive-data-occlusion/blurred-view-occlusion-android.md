@@ -12,7 +12,7 @@ next:
 ---
 > 📘 Availability
 >
-> Android SDK **v3.12.0 and above** (native Views and Jetpack Compose). WebView, Flutter and React Native view occlusion keep the solid style for now.
+> Android SDK **v3.11.2 and above** (native Views and Jetpack Compose). A custom blur radius or overlay colour per view needs **v3.12.1 and above**. WebView, Flutter and React Native view occlusion keep the solid style for now.
 
 UXCam hides sensitive views in session replays by covering them with a solid rectangle. **Blurred view occlusion** adds a second rendering style: instead of a solid box, the view's own pixels are blurred beyond recognition. Replays keep their visual context — you can still see *that* there is a card preview or a form there, and how the user interacts around it — while the content itself stays unreadable.
 
@@ -86,7 +86,7 @@ The style is part of the same occlusion registration, so everything else works t
 
 ## Blur strength
 
-The blur radius is set once, in **dp**, and applies to all blurred view occlusions:
+`sensitiveViewBlurRadius` sets the radius, in **dp**, for every view blurred with plain `ViewOcclusionStyle.BLUR`:
 
 ```kotlin Kotlin
 val config = UXConfig.Builder(APP_KEY)
@@ -104,11 +104,37 @@ UXConfig config = new UXConfig.Builder(APP_KEY)
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `sensitiveViewOcclusionStyle` | `ViewOcclusionStyle` | `OVERLAY` | Session-wide rendering for view-level occlusions |
-| `sensitiveViewBlurRadius` | Integer (dp) | `25` | Blur strength for `BLUR`. Values below **10** are clamped up to 10 |
+| `sensitiveViewBlurRadius` | Integer (dp) | `25` | Blur strength for plain `BLUR`. Values below **10** are clamped up to 10 |
 
 > ⚠️ Minimum radius
 >
 > Values below **10 dp are clamped up to 10 dp**: a weaker blur can leave large text readable, which would defeat the occlusion. There is no upper limit — larger radii blur harder at no extra performance cost, because the SDK downscales the region before blurring.
+
+### Custom radius or colour (v3.12.1+)
+
+From SDK v3.12.1, `ViewOcclusionStyle.blur(radius)` and `ViewOcclusionStyle.overlay(color)` return a custom style. Pass it for a single view, or to `sensitiveViewOcclusionStyle(...)` to make it the session-wide default:
+
+```kotlin Kotlin
+UXCam.occludeSensitiveView(cardPreview, ViewOcclusionStyle.blur(40))          // stronger blur for this view only
+UXCam.occludeSensitiveView(avatar, ViewOcclusionStyle.overlay(Color.BLACK))   // solid rectangle in another colour
+
+val config = UXConfig.Builder(APP_KEY)
+    .sensitiveViewOcclusionStyle(ViewOcclusionStyle.overlay(Color.DKGRAY))    // session-wide default
+    .build()
+```
+```java Java
+UXCam.occludeSensitiveView(cardPreview, ViewOcclusionStyle.blur(40));         // stronger blur for this view only
+UXCam.occludeSensitiveView(avatar, ViewOcclusionStyle.overlay(Color.BLACK));  // solid rectangle in another colour
+
+UXConfig config = new UXConfig.Builder(APP_KEY)
+    .sensitiveViewOcclusionStyle(ViewOcclusionStyle.overlay(Color.DKGRAY))    // session-wide default
+    .build();
+```
+
+- `blur(radius)` takes the radius in dp. Values below 10 are raised to 10.
+- `overlay(color)` ignores the colour's alpha, so the rectangle is always opaque.
+- Plain `OVERLAY` stays a solid red rectangle.
+- `occludeSensitiveViewWithoutGesture` accepts the same custom styles.
 
 ---
 
@@ -147,10 +173,10 @@ At the enforced minimum radius, text and numbers are destroyed beyond recovery i
 Blurring does more work per frame than painting a rectangle, but regions are downscaled before blurring and deduplicated per frame, and the cost only applies to frames that actually contain blurred views. If blurring is unavailable on a device, the SDK falls back to rectangles automatically.
 
 **Can I set a different radius per view?**
-No — the radius is one session-wide setting. Per-view radii are not supported.
+Yes, from SDK v3.12.1: pass `ViewOcclusionStyle.blur(radius)` to `occludeSensitiveView`. On v3.11.2 to v3.12.0 the radius is one session-wide setting (`sensitiveViewBlurRadius`).
 
 **Which SDKs support this?**
-Android native (Views and Jetpack Compose occlusion) from v3.12.0. WebView, Flutter and React Native view occlusion keep the solid style for now.
+Android native (Views and Jetpack Compose occlusion) from v3.11.2, with custom radius and colour from v3.12.1. The iOS SDK has an equivalent per-view style from v3.12.0 (see the iOS *Mask PII & Sensitive Content* page). WebView, Flutter and React Native view occlusion keep the solid style for now.
 
 ---
 

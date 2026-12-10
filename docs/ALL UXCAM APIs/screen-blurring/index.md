@@ -68,7 +68,7 @@ FlutterUxcam.applyOcclusion(overlay);
 FlutterUxcam.removeOcclusion(overlay);
 ```
 ```javascript React Native
-const overlay = { type: OcclusionType.Overlay, color: 0xff00ee, hideGestures: true };
+const overlay = { type: OcclusionType.Overlay, color: 0xff0000, hideGestures: true };
 RNUxcam.applyOcclusion(overlay);
 RNUxcam.removeOcclusion(overlay);
 ```
@@ -86,7 +86,7 @@ UXCam.applyOcclusion({ type: UXCamOcclusionType.Overlay, color: 0xff00ee });
 **Parameters:**
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `color` | Color | Overlay color |
+| `color` | Color | Overlay color. Not available on Android: `UXCamOverlay` has no colour option and is always red (Android SDK 3.13.0 and earlier), and the Flutter and React Native Android bridges ignore `color`. On React Native iOS (react-native-ux-cam 6.0.27 and earlier) a colour channel is only applied when it is `ff` and any other value is treated as `00`, so use colours made of `00` and `ff` only, such as `0x000000` or `0xff0000` |
 | `hideGestures` / `withoutGesture` | Boolean | Hide gesture recording (default: true) |
 | `screens` | List | Apply to specific screens only |
 | `excludeMentionedScreens` | Boolean | If true, apply to all screens *except* listed ones |
