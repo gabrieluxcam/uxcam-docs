@@ -84,11 +84,11 @@ You can also choose to occlude all text input fields on specific or multiple scr
 
 ### Limitations
 
-* Hiding sensitive **Views** needs to be handled from code (see [here](https://developer.uxcam.com/docs/screen-blurring#hide-sensitive-view)).
+* Hiding sensitive **Views** needs to be handled from code (see [here](#hide-sensitive-view)).
 
 # Occlusion Setup from SDK Code
 
-If you prefer to manually handle occlusions in your Xamarin app or [occlude specific views](https://developer.uxcam.com/docs/screen-blurring#hide-sensitive-view) instead of entire screens, read below for guidance on how to set it up.
+If you prefer to manually handle occlusions in your Xamarin app or [occlude specific views](#hide-sensitive-view) instead of entire screens, read below for guidance on how to set it up.
 
 ## Occlude The Entire Screen with Overlay
 
@@ -150,6 +150,12 @@ UXCam.removeOcclusion(blur); // Remove blur
 * `withoutGesture(boolean withoutGesture) || hideGestures(boolean hideGestures)`: Configure whether to capture gestures in the occluded screen or not. Default is true, so gestures are not captured.
 * `screens(List<String> screens)`: Define the screens where the overlay is applied or excluded, depending on `excludeMentionedScreens`.
 * `excludeMentionedScreens(boolean excludeMentionedScreens)`: Use in conjunction with `screens`. If true, exclude the mentioned screens from occlusion while applying occlusion to the rest. Default is false.
+
+## Occlude All Text Fields
+
+```csharp Xamarin
+UXCam.applyOcclusion(new UXCamOccludeAllTextFields());
+```
 
 ## Hide Sensitive View
 

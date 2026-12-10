@@ -86,11 +86,11 @@ You can also choose to occlude all text input fields on a specific or multiple s
 
 ### Limitations:
 
-* Hiding sensitive **Views** needs to be handled from code (see [here](https://developer.uxcam.com/docs/screen-blurring#hide-sensitive-view))
+* Hiding sensitive **Views** needs to be handled from code (see [here](#hide-sensitive-view))
 
 # Occlusion Setup from SDK Code
 
-If you prefer to manually handle occlusions in your app or [occlude specific views](https://developer.uxcam.com/docs/screen-blurring#hide-sensitive-view) instead of entire screens, read below for guidance on how to set it up.
+If you prefer to manually handle occlusions in your app or [occlude specific views](#hide-sensitive-view) instead of entire screens, read below for guidance on how to set it up.
 
 ## Occlude The Entire Screen with Overlay
 
