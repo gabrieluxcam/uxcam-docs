@@ -14,6 +14,9 @@ metadata:
 ---
 # UXCam iOS Changelog
 
+### V. 3.13.1 - December 11, 2026
+
+* Fixed: A build error that prevented Swift apps from compiling when using Xcode 26.2 or 26.3. No SDK behaviour changes.
 ### V. 3.12.0 - November 19, 2026
 
 * New: Choose blur or solid overlay for occluded views — set the style per view using `occludeSensitiveView:style:` and `occludeSensitiveViewWithoutGesture:style:`, or for the whole session via `UXCamConfiguration.sensitiveViewOcclusionStyle`, with custom blur radius and overlay colour supported.
