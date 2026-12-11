@@ -99,128 +99,24 @@ Place a colored rectangle over sensitive areas.
 
 ---
 
-## Implementation by Platform
+## Set It Up
 
-### Android
+The code for each platform lives on that platform's page, so there is one place to keep it correct.
 
-```kotlin
-import com.uxcam.UXCam
+| Platform | Guide |
+|----------|-------|
+| Android (Views) | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion) |
+| Android (Jetpack Compose) | [Jetpack Compose Occlusion](/docs/jetpack-compose-occlussion-android) |
+| iOS (UIKit and SwiftUI) | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-ios) |
+| React Native | [Mask PII & Sensitive Content](/docs/sensitive-data-occlusion-react-native) |
+| Flutter | [Mask Sensitive Data in Flutter Apps](/docs/sensitive-data-occlusion-flutter) |
+| Kotlin Multiplatform | [Sensitive Data Occlusion](/docs/kotlin-multiplatform#sensitive-data-occlusion) |
+| Cordova | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-cordova) |
+| Xamarin / .NET MAUI | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-in-xamarin-maui-apps) |
+| NativeScript | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-nativescript) |
+| Web | [Occlusion - Hide Sensitive Data](/docs/occlusion-hide-sensitive-data) |
 
-// Single view
-UXCam.occludeSensitiveView(sensitiveView)
-
-// Remove occlusion
-UXCam.unOccludeSensitiveView(sensitiveView)
-
-// Entire screen
-UXCam.occludeSensitiveScreen(true)
-
-// With blur (SDK 3.11.2+)
-UXCam.occludeSensitiveView(view, ViewOcclusionStyle.BLUR)
-
-// Hide and ignore taps on it
-UXCam.occludeSensitiveViewWithoutGesture(view)
-```
-
-**Jetpack Compose:**
-
-Needs the `uxcam-ktx` artifact. See [Jetpack Compose Occlusion](/docs/jetpack-compose-occlussion-android).
-
-```kotlin
-import com.uxcam.UXCamKt
-
-@Composable
-fun PaymentScreen() {
-    val view = LocalView.current
-    CreditCardInput(
-        modifier = Modifier.onGloballyPositioned { coords ->
-            UXCamKt.occludeSensitiveComposable("card", view, coords)
-        }
-    )
-}
-```
-
-### iOS
-
-```swift
-import UXCam
-
-// Single view
-UXCam.occludeSensitiveView(sensitiveView)
-
-// With blur (SDK 3.12.0+)
-UXCam.occludeSensitiveView(sensitiveView, style: UXViewOcclusionStyle.blur)
-
-// Remove occlusion
-UXCam.unOccludeSensitiveView(sensitiveView)
-
-// All text fields
-UXCam.occludeAllTextFields(true)
-```
-
-**SwiftUI:**
-
-```swift
-import UXCamSwiftUI
-
-var body: some View {
-    VStack {
-        Text("Payment")
-        CreditCardField()
-            .uxcamOcclude()  // Modifier to occlude
-    }
-}
-```
-
-### React Native
-
-```javascript
-import RNUxcam from 'react-native-ux-cam';
-import { UXCamOccludedView } from 'react-native-ux-cam';
-
-// Using wrapper component
-<UXCamOccludedView>
-  <CreditCardInput />
-</UXCamOccludedView>
-
-// Screen-level
-RNUxcam.occludeSensitiveScreen(true);
-
-// View ref-based
-const viewRef = useRef(null);
-RNUxcam.occludeSensitiveView(viewRef);
-```
-
-### Flutter
-
-```dart
-import 'package:flutter_uxcam/flutter_uxcam.dart';
-
-// Using wrapper widget
-OccludeWrapper(
-  child: CreditCardInput(),
-)
-
-// Screen-level
-FlutterUxcam.occludeSensitiveScreen(true);
-```
-
-### Web
-
-```html
-<!-- By element -->
-<div id="credit-card" data-uxc="mask">...</div>
-
-<!-- Show part of a masked area again -->
-<span data-uxc="unmask">...</span>
-```
-
-```javascript
-// By CSS selector, in the snippet options
-occlusion: { mask: ['.sensitive-data'], unmask: ['.menu'] }
-```
-
-See [Occlusion - Hide Sensitive Data](/docs/occlusion-hide-sensitive-data).
+To compare what each mobile SDK supports, see [Sensitive Data Occlusion and Screen Blurring](/docs/screen-blurring).
 
 ---
 
@@ -240,63 +136,16 @@ UXCam automatically occludes common sensitive fields:
 
 ---
 
-## Configuration at SDK Start
-
-You can configure occlusion rules when starting the SDK:
-
-### Android
-
-```kotlin
-val textFields = UXCamOccludeAllTextFields.Builder()
-    .screens(listOf("Checkout", "Profile"))  // optional, all screens by default
-    .build()
-
-val config = UXConfig.Builder("YOUR_KEY")
-    .occlusions(listOf(textFields))
-    .build()
-
-UXCam.startWithConfiguration(config)
-```
-
-### iOS
-
-```swift
-let config = UXCamConfiguration(appKey: "YOUR_KEY")
-config.occlusion = UXCamOcclusion.occludeAllTextFields()
-UXCam.start(with: config)
-```
-
----
-
 ## WebView Occlusion
 
-WebViews require special handling since they render web content:
+WebViews render web content, so they need their own setup:
 
-### Android WebView
-
-```kotlin
-// Occlude entire WebView
-UXCam.occludeSensitiveView(webView)
-
-// Or inject CSS for selective hiding
-webView.evaluateJavascript("""
-    document.querySelectorAll('.sensitive').forEach(el => {
-        el.style.filter = 'blur(10px)';
-    });
-""", null)
-```
-
-### iOS WKWebView
-
-```swift
-// Occlude entire WebView
-UXCam.occludeSensitiveView(webView)
-
-// CSS injection approach
-let css = ".sensitive { filter: blur(10px); }"
-let js = "var style = document.createElement('style'); style.innerHTML = '\(css)'; document.head.appendChild(style);"
-webView.evaluateJavaScript(js)
-```
+| Platform | Guide |
+|----------|-------|
+| Android | [Occlude PII Data within WebViews](/docs/occlude-pii-data-within-webviews-android) |
+| iOS | [Occlude PII Data within WebViews](/docs/occlude-pii-data-within-webviews-1-ios) |
+| React Native | [Occlude PII Data within WebViews](/docs/occlude-pii-data-within-webviews-2-react-native) |
+| Other platforms | [Sensitive Views Inside WebViews](/docs/sensitive-views-inside-webviews) |
 
 ---
 
@@ -304,7 +153,7 @@ webView.evaluateJavaScript(js)
 
 Always verify occlusion works before production:
 
-1. **Enable debug logging** to see occlusion events
+1. **Enable integration logging** while you test
 2. **Record a test session** with sample data
 3. **Review in dashboard** - check recordings for any visible sensitive data
 4. **Test edge cases:**
@@ -312,25 +161,9 @@ Always verify occlusion works before production:
    - Views that appear after navigation
    - Content loaded from network
 
-### Debug Logging
+### Integration Logging
 
-```kotlin
-// Android
-val config = UXConfig.Builder("YOUR_KEY")
-    .enableIntegrationLogging(true)
-    .build()
-```
-
-```swift
-// iOS
-config.enableIntegrationLogging = true
-```
-
-Look for logs like:
-```
-UXCam: Occluded view: CreditCardInput
-UXCam: Screen occlusion enabled for: PaymentScreen
-```
+To see what the SDK does while you test, turn on integration logging: [Android](/docs/integration-logging-guide-for-developers-copy-android), [iOS](/docs/integration-logging-guide-for-developers-copy-1-ios), [React Native](/docs/integration-logging-react-native).
 
 ---
 
@@ -350,3 +183,5 @@ UXCam: Screen occlusion enabled for: PaymentScreen
 - [Privacy and Compliance](/docs/privacy-and-compliance) - GDPR/CCPA requirements
 - [Sensitive Data Occlusion - Android](/docs/sensitive-data-occlusion) - Platform-specific guide
 - [Sensitive Data Occlusion - iOS](/docs/sensitive-data-occlusion-ios) - Platform-specific guide
+- [Mask PII & Sensitive Content - React Native](/docs/sensitive-data-occlusion-react-native) - Platform-specific guide
+- [Mask Sensitive Data - Flutter](/docs/sensitive-data-occlusion-flutter) - Platform-specific guide
