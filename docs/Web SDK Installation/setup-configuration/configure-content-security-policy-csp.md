@@ -5,50 +5,38 @@ hidden: false
 metadata:
   robots: index
 ---
-If your website has a Content Security Policy (CSP), add UXCam to it. Otherwise the browser blocks the Web SDK.
+If your website uses a Content Security Policy (CSP), you need to allow UXCam’s resources in your CSP configuration to ensure the Web SDK functions correctly. CSP blocks external resources unless explicitly allowed, which might prevent UXCam from recording sessions or loading its scripts.
 
-## What to add
+## Why It’s Important
 
-| Directive | Add |
-|---|---|
-| `script-src` | `https://*.uxcam.com` |
-| `connect-src` | `https://*.uxcam.com wss://*.uxcam.com` |
-| `default-src` | `https://*.uxcam.com wss://*.uxcam.com`, if your policy has no `script-src` or no `connect-src` |
-| `worker-src` | `blob:` (Flutter web apps only). If you have no `worker-src`, add it to `script-src`. |
+CSP ensures the security of your website by controlling which external resources are allowed. By adding UXCam to your CSP configuration, you enable the SDK to record user sessions without compromising your security settings.
 
-Example:
+## Required CSP Directives
 
-```
-Content-Security-Policy: default-src 'self'; script-src 'self' https://*.uxcam.com; connect-src 'self' https://*.uxcam.com wss://*.uxcam.com;
+To allow UXCam, add the following to your CSP configuration:
+
+```javascript
+content-security-policy: default-src https://*.uxcam.com wss://*.uxcam.com https://*.uxcam-storage.com;
 ```
 
-## New: the verify endpoint
+This directive allows:
 
-When a session starts, the SDK now calls `https://verify.uxcam.com` (regional apps use their own host, such as `https://verify-eu.uxcam.com`). This call:
+* https\://\*.uxcam.com: To load UXCam’s scripts and resources.
+* https\://\*.uxcam-storage.com: To upload session recording data to UXCam.
+* wss\://\*.uxcam.com: To enable WebSocket connections used by the SDK.
 
-* Checks your app key and whether to record the session.
-* Sends the SDK your recording settings from the dashboard, such as JavaScript error capture.
-* Tells the SDK where to upload session data.
+<br />
 
-It sends only your app key, the SDK version and a random device ID.
+## **Important**
 
-If your CSP lists only `wss://websdk.uxcam.com` and `https://websdk-recording.uxcam.com`, the browser blocks this call. Sessions still record, but your dashboard settings are not applied. Add `https://*.uxcam.com` to `connect-src` to fix this.
+If your CSP also defines `connect-src`, add `https://.uxcam-storage.com`_&#x20;and&#x20;_`wss://.uxcam.com `there too. When connect-src is set, browsers use it instead of default-src for uploads and WebSocket connections.
 
-## If you can't use wildcards
+### Example CSP
 
-List every host below. Use `https://*.uxcam.com` if you can, because hosts can change.
+If you already have a CSP, update it to include UXCam alongside your other allowed resources. Here’s an example:
 
-| Host | Directive |
-|---|---|
-| `https://websdk-recording.uxcam.com` | `script-src`, `connect-src` |
-| `https://verify.uxcam.com` (US), `https://verify-eu.uxcam.com` (EU) | `connect-src` |
-| `wss://websdk.uxcam.com` (US), `wss://websdk-eu.uxcam.com` (EU) | `connect-src` |
-| `https://chunk-data-us-east-1.uxcam.com` (US), `https://chunk-data-eu-west-1.uxcam.com` (EU) | `connect-src` |
-
-## Check your setup
-
-Open your site and the browser's developer console. If the CSP blocks UXCam, you see an error such as:
-
+```javascript
+content-security-policy: default-src 'self' https://*.intercom.io https://*.uxcam.com wss://*.uxcam.com https://*.uxcam-storage.com;
 ```
-Connecting to 'https://verify.uxcam.com/v4/verify' violates the following Content Security Policy directive: "connect-src ..."
-```
+
+This example includes UXCam alongside other tools like Intercom.
