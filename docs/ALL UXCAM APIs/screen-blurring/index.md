@@ -39,7 +39,6 @@ This page compares what each mobile SDK supports. The code lives in each platfor
 | Flutter | [Mask Sensitive Data in Flutter Apps](/docs/sensitive-data-occlusion-flutter) |
 | React Native | [Mask PII & Sensitive Content](/docs/sensitive-data-occlusion-react-native) |
 | Kotlin Multiplatform | [Sensitive Data Occlusion](/docs/kotlin-multiplatform#sensitive-data-occlusion) |
-| Unity | [Sensitive Data Occlusion](/docs/unity#sensitive-data-occlusion) |
 | Cordova | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-cordova) |
 | Xamarin / .NET MAUI | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-in-xamarin-maui-apps) |
 | NativeScript | [Sensitive Data Occlusion](/docs/sensitive-data-occlusion-nativescript) |

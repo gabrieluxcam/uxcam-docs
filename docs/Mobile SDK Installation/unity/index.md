@@ -2,12 +2,12 @@
 title: Unity
 excerpt: Install and initialize UXCam in a Unity project.
 deprecated: false
-hidden: false
+hidden: true
 icon: fa-brands fa-unity
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
