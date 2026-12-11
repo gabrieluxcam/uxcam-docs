@@ -20,7 +20,7 @@ This guide covers common issues encountered when integrating UXCam with Android 
 Before diving into specific issues, verify these basics:
 
 - [ ] Android Studio version 4.0+ is installed
-- [ ] UXCam Android SDK is latest version (Check [changelog](/docs/android-sdk-changelog))
+- [ ] UXCam Android SDK is latest version (Check [changelog](/docs/android-changelog))
 - [ ] Valid UXCam app key is configured
 - [ ] minSdkVersion is 21+ (Android 5.0 Lollipop)
 - [ ] Internet connectivity is available
@@ -45,10 +45,13 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://sdk.uxcam.com/android/' }
         // Ensure these are present
     }
 }
 ```
+
+If your project declares repositories in `settings.gradle` instead, add the UXCam repository to `dependencyResolutionManagement` there.
 
 2. **Update Gradle version** in `gradle/wrapper/gradle-wrapper.properties`:
 ```properties
@@ -60,6 +63,27 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.0-all.zip
 ./gradlew clean
 ./gradlew --refresh-dependencies
 ```
+
+### Gradle Plugin Not Found
+
+**Symptoms:**
+```
+Plugin [id: 'com.uxcam.android', version: 'x.x.x'] was not found in any of the following sources
+```
+
+**Solution** - Add the UXCam repository to `pluginManagement` in your settings file:
+```kotlin
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven("https://sdk.uxcam.com/android/")
+    }
+}
+```
+
+The plugin must be applied in the app module (the one that applies `com.android.application`) and needs Android Gradle Plugin 8.0, Gradle 8.0 and JDK 17, or later.
 
 ### Build Failures After Adding UXCam
 
@@ -138,9 +162,9 @@ adb logcat | grep -E "UXCam|UXCAM"
 ```
 
 Look for these messages:
-- ✅ "Verification successful" - SDK initialized correctly
+- ✅ "Application key is verified" - SDK initialized correctly
 - ✅ "Session started" - Recording began
-- ✅ "Session/Video uploaded" - Data sent to server
+- ✅ "session data sent successfully" - Data sent to server
 - ❌ "Invalid app key" - Check your app key
 - ❌ "Network error" - Check internet connectivity
 

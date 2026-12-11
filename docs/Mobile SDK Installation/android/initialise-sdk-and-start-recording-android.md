@@ -10,28 +10,88 @@ Follow the **four quick steps** below and you’ll have your first test session 
 
 ***
 
-## 1. Add the UXCam dependency
+## 1. Add the SDK
 
-Add the UXCam dependency to your module-level Gradle file.
+### Add the UXCam repository
 
-```kotlin build.gradle.kts (Kotlin DSL)
-repositories {
-    maven { url 'https://sdk.uxcam.com/android/' }
+In your project's settings file, add the UXCam repository to both blocks.
+
+```kotlin settings.gradle.kts
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven("https://sdk.uxcam.com/android/")
+    }
 }
 
-dependencies {
-    implementation 'com.uxcam:uxcam:3.+'
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://sdk.uxcam.com/android/")
+    }
 }
 ```
-```groovy build.gradle (Groovy)
-repositories {
-    maven { url 'https://sdk.uxcam.com/android/' }
+```groovy settings.gradle
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = 'https://sdk.uxcam.com/android/' }
+    }
 }
 
-dependencies {
-    implementation 'com.uxcam:uxcam:3.+'
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = 'https://sdk.uxcam.com/android/' }
+    }
 }
 ```
+
+If your project lists its repositories under `allprojects` in the root build file, add the repository there instead of in `dependencyResolutionManagement`.
+
+### Option 1: Gradle plugin (recommended)
+
+The plugin adds the SDK and lets UXCam record your app's network requests (OkHttp and `HttpURLConnection`) without code changes. Apply it in your app module. It needs Android Gradle Plugin 8.0, Gradle 8.0 and JDK 17, or later.
+
+```kotlin app/build.gradle.kts
+plugins {
+    id("com.android.application")
+    id("com.uxcam.android") version "3.14.0"
+}
+```
+```groovy app/build.gradle
+plugins {
+    id 'com.android.application'
+    id 'com.uxcam.android' version '3.14.0'
+}
+```
+
+You don't need a separate `implementation` line. If you added `com.uxcam:uxcam` before, remove it.
+
+### Option 2: Maven dependency
+
+If your project can't use the plugin, add the SDK as a dependency instead.
+
+```kotlin app/build.gradle.kts
+dependencies {
+    implementation("com.uxcam:uxcam:3.14.0")
+}
+```
+```groovy app/build.gradle
+dependencies {
+    implementation 'com.uxcam:uxcam:3.14.0'
+}
+```
+
+With this option, network requests are not recorded automatically. To record OkHttp requests, add UXCam's interceptor to your client with `.addInterceptor(UXCam.getOkHttpInterceptor())`. `HttpURLConnection` requests are recorded only with the plugin.
+
+Replace `3.14.0` with the latest version from the [Android changelog](/docs/android-changelog).
 
 ***
 

@@ -24,22 +24,95 @@ Get session recording working in your Android app in under 5 minutes.
 
 - Android Studio
 - minSdkVersion 21+
+- Android Gradle Plugin 8.0+ if you use the UXCam Gradle plugin
 - A [UXCam account](https://app.uxcam.com/signup) with an app key
 
 ---
 
-## Step 1: Add the Dependency
+## Step 1: Add the SDK
 
-In your module's `build.gradle`:
+<GitHubCallout type="tip">**New: add UXCam with the Gradle plugin.** From SDK 3.13.0 the recommended setup is the `com.uxcam.android` plugin, which also records your app's network requests without code changes. Projects that use the Maven dependency keep working. [See how to switch](/docs/android#moving-from-the-maven-dependency-to-the-gradle-plugin).</GitHubCallout>
 
-```groovy
-repositories {
-  maven { url 'https://sdk.uxcam.com/android/' }
+### Add the UXCam repository
+
+In your project's settings file, add the UXCam repository to both blocks.
+
+```kotlin settings.gradle.kts
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven("https://sdk.uxcam.com/android/")
+    }
 }
-dependencies {
-  implementation 'com.uxcam:uxcam:3.+'
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://sdk.uxcam.com/android/")
+    }
 }
 ```
+```groovy settings.gradle
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = 'https://sdk.uxcam.com/android/' }
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = 'https://sdk.uxcam.com/android/' }
+    }
+}
+```
+
+If your project lists its repositories under `allprojects` in the root build file, add the repository there instead of in `dependencyResolutionManagement`.
+
+### Option 1: Gradle plugin (recommended)
+
+The plugin adds the SDK and lets UXCam record your app's network requests (OkHttp and `HttpURLConnection`) without code changes. Apply it in your app module. It needs Android Gradle Plugin 8.0, Gradle 8.0 and JDK 17, or later.
+
+```kotlin app/build.gradle.kts
+plugins {
+    id("com.android.application")
+    id("com.uxcam.android") version "3.14.0"
+}
+```
+```groovy app/build.gradle
+plugins {
+    id 'com.android.application'
+    id 'com.uxcam.android' version '3.14.0'
+}
+```
+
+You don't need a separate `implementation` line. If you added `com.uxcam:uxcam` before, remove it.
+
+### Option 2: Maven dependency
+
+If your project can't use the plugin, add the SDK as a dependency instead.
+
+```kotlin app/build.gradle.kts
+dependencies {
+    implementation("com.uxcam:uxcam:3.14.0")
+}
+```
+```groovy app/build.gradle
+dependencies {
+    implementation 'com.uxcam:uxcam:3.14.0'
+}
+```
+
+With this option, network requests are not recorded automatically. To record OkHttp requests, add UXCam's interceptor to your client with `.addInterceptor(UXCam.getOkHttpInterceptor())`. `HttpURLConnection` requests are recorded only with the plugin.
+
+Replace `3.14.0` with the latest version from the [Android changelog](/docs/android-changelog).
 
 ---
 
@@ -83,7 +156,7 @@ public class MyApp extends Application {
 1. Run your app on a device or emulator
 2. Navigate through a few screens
 3. Send the app to background
-4. Check your [UXCam Dashboard](https://app.uxcam.com) - your session should appear within 30 seconds
+4. Check your [UXCam Dashboard](https://app.uxcam.com) - your session should appear within a few minutes
 
 <GitHubCallout type="tip">Enable debug logs with `.enableIntegrationLogging(true)` on your config to see UXCam messages in Logcat.</GitHubCallout>
 

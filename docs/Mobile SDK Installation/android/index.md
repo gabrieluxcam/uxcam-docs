@@ -39,81 +39,189 @@ next:
 <Accordion title="Tips Before You Begin" icon="fa-bolt">
   * Create **separate keys** for *debug* & *production* to keep data clean.
   * Use **feature flags** to toggle UXCam in staging builds.
-  * Check Logcat for **“Verification successful”** and **“Session/Video uploaded”** messages to confirm the integration is working correctly.
+  * With `enableIntegrationLogging(true)` set, check Logcat for **Application key is verified** to confirm the integration is working correctly.
 </Accordion>
 
 ***
 
 # Android SDK · Quickstart
 
-## Step 1: Get your App Key
+<GitHubCallout type="tip">**New: add UXCam with the Gradle plugin.** From SDK 3.13.0 the recommended setup is the `com.uxcam.android` plugin, which also records your app's network requests without code changes. Projects that use the Maven dependency keep working. [See how to switch](#moving-from-the-maven-dependency-to-the-gradle-plugin).</GitHubCallout>
 
-### 1.1: Find your app key
+## Step 1: Get your app key
 
-If you don't already have it, find it in App Settings -> App Key on your <a href="https://app.uxcam.com" target="_blank" rel="noopener">UXCam Dashboard</a>.
+**Requirements:** Android 5.0 (API 21) or later. The Gradle plugin needs Android Gradle Plugin 8.0 or later.
+
+1. Find your app key in **App Settings → App Key** on the <a href="https://app.uxcam.com" target="_blank" rel="noopener">UXCam Dashboard</a>. Use separate keys for debug and production builds.
+2. Keep the key out of source control: put it in `local.properties` or inject it from CI, and read it at build time instead of hard-coding it. [Initialize SDK and Start Recording](/docs/initialise-sdk-and-start-recording-android) shows how to do this with `BuildConfig`.
 
 <Image align="center" src="https://files.readme.io/5879b95c4dd8fb37220bdafe37a126498ca203c86da7fecbffb2dcd2fb241b47-image.png" />
 
-<br />
-
-<GitHubCallout type="important">**Create separate keys for debug/production.** Keep your data clean, no need to mix test actions with real user insights!</GitHubCallout>
-
-### 1.2: Keep it out of source control:
-
-add it to `local.properties` (already in the default `.gitignore`) or inject it via your CI, then expose it safely at compile-time and avoid hard-coding secrets in your codebase.
-
 ***
 
-## Step 2: Add the SDK Dependency
+## Step 2: Add the SDK
 
-[![pod version](https://img.shields.io/badge/Maven-3.+-green)](#)
+### Add the UXCam repository
 
-In your module's **build.gradle**, add:
+In your project's settings file, add the UXCam repository to both blocks.
 
-```groovy build.gradle (app)
-repositories {
-  maven { url 'https://sdk.uxcam.com/android/' }
+```kotlin settings.gradle.kts
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven("https://sdk.uxcam.com/android/")
+    }
 }
-dependencies {
-  implementation 'com.uxcam:uxcam:3.+'
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://sdk.uxcam.com/android/")
+    }
+}
+```
+```groovy settings.gradle
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = 'https://sdk.uxcam.com/android/' }
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = 'https://sdk.uxcam.com/android/' }
+    }
 }
 ```
 
+If your project lists its repositories under `allprojects` in the root build file, add the repository there instead of in `dependencyResolutionManagement`.
+
+### Option 1: Gradle plugin (recommended)
+
+The plugin adds the SDK and lets UXCam record your app's network requests (OkHttp and `HttpURLConnection`) without code changes. Apply it in your app module. It needs Android Gradle Plugin 8.0, Gradle 8.0 and JDK 17, or later.
+
+```kotlin app/build.gradle.kts
+plugins {
+    id("com.android.application")
+    id("com.uxcam.android") version "3.14.0"
+}
+```
+```groovy app/build.gradle
+plugins {
+    id 'com.android.application'
+    id 'com.uxcam.android' version '3.14.0'
+}
+```
+
+You don't need a separate `implementation` line. If you added `com.uxcam:uxcam` before, remove it.
+
+### Option 2: Maven dependency
+
+If your project can't use the plugin, add the SDK as a dependency instead.
+
+```kotlin app/build.gradle.kts
+dependencies {
+    implementation("com.uxcam:uxcam:3.14.0")
+}
+```
+```groovy app/build.gradle
+dependencies {
+    implementation 'com.uxcam:uxcam:3.14.0'
+}
+```
+
+With this option, network requests are not recorded automatically. To record OkHttp requests, add UXCam's interceptor to your client with `.addInterceptor(UXCam.getOkHttpInterceptor())`. `HttpURLConnection` requests are recorded only with the plugin.
+
+Replace `3.14.0` with the latest version from the [Android changelog](/docs/android-changelog).
+
+<Accordion title="Gradle plugin options" icon="fa-sliders">
+
+Set these in a `uxcam` block in your app module. All of them are optional.
+
+| Option | Default | What it does |
+|--------|---------|--------------|
+| `networkInstrumentation` | `true` | Set to `false` to stop the plugin from recording network requests. |
+| `sdkVersion` | The plugin's own version | The `com.uxcam:uxcam` version the plugin adds. |
+| `excludedBuildTypes`, `excludedFlavors`, `excludedVariants` | none | Build types, flavors or variants the plugin leaves alone: it adds neither the SDK nor network recording to them, so code that is compiled into them must not use UXCam classes. |
+
+```kotlin app/build.gradle.kts
+uxcam {
+    networkInstrumentation.set(false)
+    excludedBuildTypes.set(setOf("benchmark"))
+}
+```
+```groovy app/build.gradle
+uxcam {
+    networkInstrumentation = false
+    excludedBuildTypes = ['benchmark']
+}
+```
+
+</Accordion>
+
 ***
 
-## Step 3: Start Recording
+## Step 3: Start recording
 
-From your Application Class or Launcher Activity, add the configuration and start the SDK.
-
-<GitHubCallout type="important">Make sure to initialize the SDK from the earliest possible Context.</GitHubCallout>
+Start UXCam in your `Application` class.
 
 ```kotlin Kotlin
+import android.app.Application
 import com.uxcam.UXCam
 import com.uxcam.datamodel.UXConfig
 
 class MyApp : Application() {
-  override fun onCreate() {
-    super.onCreate()
-    val config = UXConfig.Builder(YOUR_UXCAM_KEY).build()
-    UXCam.startWithConfiguration(config)
+    override fun onCreate() {
+        super.onCreate()
+        val config = UXConfig.Builder("YOUR_APP_KEY")
+            .enableIntegrationLogging(true)
+            .build()
+        UXCam.startWithConfiguration(config)
+    }
 }
 ```
 ```java Java
+import android.app.Application;
 import com.uxcam.UXCam;
 import com.uxcam.datamodel.UXConfig;
 
-
-public class MyApp extends Application { 
-@Override
-public void onCreate() {
-super.onCreate();
-UXConfig config = new UXConfig.Builder(YOUR_UXCAM_KEY).build();
-UXCam.startWithConfiguration(config);
- }
+public class MyApp extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        UXConfig config = new UXConfig.Builder("YOUR_APP_KEY")
+            .enableIntegrationLogging(true)
+            .build();
+        UXCam.startWithConfiguration(config);
+    }
 }
 ```
 
-<GitHubCallout type="success">This completes the most basic integration process.                     Your first session recording will appear on your dashboard a few minutes after the app is sent to the background.</GitHubCallout>
+If the class is new, register it in `AndroidManifest.xml` with `<application android:name=".MyApp">`.
+
+Run the app and check Logcat for **Application key is verified**. Then send the app to the background.
+
+<GitHubCallout type="success">This completes the most basic integration process. Your first session appears on the dashboard within a few minutes. Remove `enableIntegrationLogging(true)` before you release.</GitHubCallout>
+
+***
+
+## Moving from the Maven dependency to the Gradle plugin
+
+If your app already uses `implementation 'com.uxcam:uxcam:…'`, it keeps working and you don't have to change anything. To switch to the plugin:
+
+1. Add the UXCam repository to `pluginManagement` in your settings file, as shown in [Step 2](#add-the-uxcam-repository).
+2. Apply the `com.uxcam.android` plugin in your app module.
+3. Remove the `implementation 'com.uxcam:uxcam:…'` line.
+
+Your `UXCam.startWithConfiguration` code does not change. If you added `UXCam.getOkHttpInterceptor()` to your OkHttp client, you can remove it.
 
 ***
 
