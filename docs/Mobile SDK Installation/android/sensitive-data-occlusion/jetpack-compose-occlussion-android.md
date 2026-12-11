@@ -27,6 +27,8 @@ implementation "com.uxcam:uxcam:3.+"
 implementation "com.uxcam:uxcam-ktx:1.+"
 ```
 
+If you use the `com.uxcam.android` Gradle plugin, leave out the core module line: the plugin already adds it.
+
 Then simply, import the UXCam artifact:
 
 ```java Kotlin
