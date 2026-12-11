@@ -17,6 +17,13 @@ metadata:
 ### V. 3.13.1 - December 11, 2026
 
 * Fixed: A build error that prevented Swift apps from compiling when using Xcode 26.2 or 26.3. No SDK behaviour changes.
+### V. 3.13.0 - December 11, 2026
+
+* Changed: The SDK now requires iOS 15.0 or later.
+* Changed: The SDK is distributed through Swift Package Manager only and is no longer published to CocoaPods. The last CocoaPods version is 3.12.0. See the [migration guide](https://github.com/uxcam/uxcam-ios/blob/main/MIGRATION.md).
+* Changed: Network logging is now on by default.
+* New: `allowSecureWindowCapture` — choose whether content protected against screen capture is recorded or blacked out.
+* Fixed: Masking, gesture and session fixes, including text fields that lost their mask after the keyboard was dismissed, and events and session properties sent right after a session start that were not kept.
 ### V. 3.12.0 - November 19, 2026
 
 * New: Choose blur or solid overlay for occluded views — set the style per view using `occludeSensitiveView:style:` and `occludeSensitiveViewWithoutGesture:style:`, or for the whole session via `UXCamConfiguration.sensitiveViewOcclusionStyle`, with custom blur radius and overlay colour supported.
