@@ -14,18 +14,18 @@ UXCam ensures you can fulfil GDPR obligations. If you collect **PII data** (emai
 
 This page compares what each mobile SDK supports. The code lives in each platform's guide, linked below, so there is one place to keep it correct.
 
-> 📘 Support table checked against Android SDK 3.13.0, iOS SDK 3.12.0, flutter_uxcam 2.10.4 and react-native-ux-cam 6.0.27 on 10 Dec 2026. For other SDKs, see their guides.
+> 📘 Support table checked against Android SDK 3.13.0, iOS SDK 3.12.0, flutter_uxcam 2.10.4 and react-native-ux-cam 6.0.27 on 10 Dec 2026; the Android overlay colour against Android SDK 3.14.0 on 11 Dec 2026. For other SDKs, see their guides.
 
 ## What Each SDK Supports
 
 | Option | Android | iOS | Flutter | React Native |
 |--------|---------|-----|---------|--------------|
 | Cover a screen with an overlay | ✅ | ✅ | ✅ | ✅ |
-| Choose the overlay colour | ❌ Always red | ✅ | iOS only | Android: ❌. iOS: limited, see the guide |
+| Choose the overlay colour | ✅ From 3.14.0. Always red before | ✅ | iOS only | Android: ❌. iOS: limited, see the guide |
 | Blur a screen, with a radius | ✅ | ✅ | ✅ | ✅ |
 | Hide all text fields | ✅ | ✅ | Android: ❌. iOS: not checked. Use `OccludeWrapper` | ✅ |
 | Hide one view | ✅ | ✅ | ✅ `OccludeWrapper` | ✅ |
-| Blur or recolour one hidden view | ✅ Blur from 3.11.2, custom radius or colour from 3.12.1 | ✅ From 3.12.0 | ❌ | ❌ |
+| Blur or recolour one hidden view | ✅ Blur from 3.11.2, custom radius or colour from 3.12.1 | ✅ From 3.12.0 | ❌ Always a solid red box | ❌ Always a solid red box |
 | Limit a rule to some screens, or to all screens except some, at start | ✅ | ✅ | ✅ | ✅ |
 | The same, while the app is running | ✅ | Some screens: ✅. All except some: ❌ | Android: ✅. iOS: some screens only | Android: ✅. iOS: ❌, the rule covers every screen |
 | Stop recording gestures on a masked screen | ✅ Default | ✅ Default | ✅ Default | ✅ Default |

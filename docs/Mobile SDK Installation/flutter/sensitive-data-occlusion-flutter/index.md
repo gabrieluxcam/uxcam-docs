@@ -25,7 +25,7 @@ Not every option behaves the same on iOS and Android. This table is the referenc
 
 | Option | iOS | Android | Notes |
 |--------|:---:|:-------:|-------|
-| Hide one widget with `OccludeWrapper` | ✅ | ✅ | Always a solid box. Blur or a custom colour per widget is not available. |
+| Hide one widget with `OccludeWrapper` | ✅ | ✅ | Always a solid red box. Blur or a custom colour per widget is not available. |
 | Cover a screen with `FlutterUXOverlay` | ✅ | ✅ | |
 | Overlay `color` | ✅ | ❌ | On Android the overlay is always red (flutter_uxcam 2.10.4 and earlier). |
 | Blur a screen with `FlutterUXBlur` | ✅ | ✅ | `blurRadius` defaults to 10. |
@@ -40,7 +40,7 @@ For Flutter Web, see [Flutter Web](#flutter-web) below.
 
 ## Hide a single widget
 
-Wrap the widget in `OccludeWrapper`. It is covered with a solid box in the recording, and the rest of the screen stays visible.
+Wrap the widget in `OccludeWrapper`. It is covered with a solid red box in the recording, and the rest of the screen stays visible.
 
 ```dart
 import 'package:flutter_uxcam/flutter_uxcam.dart';
@@ -99,7 +99,7 @@ FlutterUxcam.removeOcclusion(overlay);  // stop masking
 >
 > * Do not `await` these two calls. The mask is applied, but the `Future` never completes, so code after the `await` does not run.
 > * `excludeMentionedScreens` is ignored here. To mask every screen except some, set the rule at start.
-> * `removeOcclusion` removes every mask of that type that was added with `applyOcclusion` (all overlays, or all blurs), not only the one you pass.
+> * `removeOcclusion` removes every mask of that type that was added with `applyOcclusion` (all overlays, or all blurs), not only the one you pass. Masks set at start are not affected.
 
 ### Turn hiding on and off from your code
 

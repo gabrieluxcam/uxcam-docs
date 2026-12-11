@@ -25,7 +25,7 @@ Not every option behaves the same on iOS and Android. This table is the referenc
 
 | Option | iOS | Android | Notes |
 |--------|:---:|:-------:|-------|
-| Hide one view with `UXCamOccludedView` | ✅ | ✅ | From 6.0.22. The React Native API has no blur or colour option per view. |
+| Hide one view with `UXCamOccludedView` | ✅ | ✅ | From 6.0.22. Always a solid red box: the React Native API has no blur or colour option per view. |
 | Hide one view with `occludeSensitiveView` | ✅ | ✅ | |
 | Hide all text inputs with `occludeAllTextFields` | ✅ | ✅ | |
 | Hide all text inputs on some `screens` only | ✅ | ❌ | Android hides text inputs on every screen (6.0.27 and earlier). |
@@ -38,7 +38,7 @@ Not every option behaves the same on iOS and Android. This table is the referenc
 
 ## Hide a single view
 
-Wrap the content in `UXCamOccludedView` (react-native-ux-cam 6.0.22 and later). It is covered with a solid box in the recording, and the rest of the screen stays visible.
+Wrap the content in `UXCamOccludedView` (react-native-ux-cam 6.0.22 and later). It is covered with a solid red box in the recording, and the rest of the screen stays visible.
 
 ```jsx
 import { UXCamOccludedView } from 'react-native-ux-cam';
@@ -77,6 +77,8 @@ import RNUxcam from 'react-native-ux-cam';
 RNUxcam.occludeAllTextFields(true);   // hide every text input
 RNUxcam.occludeAllTextFields(false);  // stop hiding them
 ```
+
+On Android, inputs that were already hidden can stay hidden after you turn it off (react-native-ux-cam 6.0.27 and earlier).
 
 ## Hide or blur whole screens
 
@@ -132,7 +134,7 @@ RNUxcam.removeOcclusion(overlay);  // stop masking
 > 🚧 On iOS, with react-native-ux-cam 6.0.27 and earlier
 >
 > * `screens` and `excludeMentionedScreens` are ignored here. The mask covers every screen until you remove it. To mask only some screens, set the rule at start.
-> * `removeOcclusion` removes every mask of that type that was added with `applyOcclusion` (all overlays, or all blurs), not only the one you pass.
+> * `removeOcclusion` removes every mask of that type that was added with `applyOcclusion` (all overlays, or all blurs), not only the one you pass. Masks set at start are not affected.
 
 ### Turn hiding on and off from your code
 
