@@ -52,6 +52,11 @@ const overlay = {
 };
 ```
 
+> 🚧 Overlay colour (react-native-ux-cam 6.0.27 and earlier)
+>
+> * Android ignores `color`: the overlay is always red.
+> * On iOS a colour channel is only applied when it is `ff`; any other value is treated as `00`. Use colours made of `00` and `ff` only, such as `0x000000` (black) or `0xff0000` (red).
+
 ### Blur with custom radius
 
 ```javascript

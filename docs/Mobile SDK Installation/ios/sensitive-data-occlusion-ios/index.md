@@ -98,12 +98,42 @@ passwordField.uxcamOcclude()                 // SwiftUI
 UXCam.occludeSensitiveView(cardNumberView)   // UIKit
 ```
 
+### Blur or recolour an occluded view *(iOS SDK 3.12.0+)*
+
+By default an occluded view is covered with a solid red box. From iOS SDK 3.12.0 you can pass a `UXViewOcclusionStyle` to blur the view's own pixels instead, or to change the box colour:
+
+```swift
+UXCam.occludeSensitiveView(cardPreview, style: .blur)                    // blur, radius 25 pt
+UXCam.occludeSensitiveView(cardPreview, style: .blur(radius: 40))        // stronger blur
+UXCam.occludeSensitiveView(avatarView, style: .overlay(color: .black))   // solid box in another colour
+UXCam.occludeSensitiveViewWithoutGesture(pinField, style: .blur)         // blur and ignore gestures on it
+```
+
+To change the default look for the whole session, set it on the configuration before starting:
+
+```swift
+let config = UXCamConfiguration(appKey: key)
+config.sensitiveViewOcclusionStyle = .blur
+UXCam.start(with: config)
+```
+
+| Style | Rendering |
+| --- | --- |
+| `.overlay` | Solid red box. This is the default |
+| `.overlay(color:)` | Solid box in the given colour. A translucent colour is drawn opaque, so the view stays hidden |
+| `.blur` | The view's own pixels, blurred with a radius of 25 pt |
+| `.blur(radius:)` | Blur with the given radius in points. A radius below 10 is raised to 10, so text stays unreadable |
+
+`sensitiveViewOcclusionStyle` applies to views passed to `occludeSensitiveView` and `occludeSensitiveViewWithoutGesture` and to text fields UXCam occludes itself. A call that passes its own `style` uses that one. Full-screen `UXCamOverlaySetting` and `UXCamBlurSetting` are not affected.
+
 ### Remove occlusion
 
 ```swift
-UXCam.removeOcclusion()            // everything
-UXCam.removeOcclusion(of: .blur)   // just blurs
+UXCam.removeOcclusion()            // every mask added with applyOcclusion
+UXCam.removeOcclusion(of: .blur)   // every blur added with applyOcclusion
 ```
+
+Both calls remove masks that were added with `applyOcclusion` while the app is running, on all screens. You can't remove one overlay or blur and keep another of the same type. Masks set in the start configuration are not affected.
 
 ***
 

@@ -149,6 +149,11 @@ FlutterUxcam.applyOcclusion(overlay); //To apply overlay
 FlutterUxcam.removeOcclusion(overlay); //To remove overlay
 ```
 
+> 🚧 Platform differences (flutter_uxcam 2.10.4 and earlier)
+>
+> * `color` is applied on iOS only. On Android the overlay is always red.
+> * On iOS, `excludeMentionedScreens` only takes effect for occlusions passed at start in `FlutterUxConfig(occlusions: [...])`. `FlutterUxcam.applyOcclusion` ignores it and applies the occlusion to the listed `screens`. To occlude every screen except some, pass the occlusion in the start configuration.
+
 **Available overlay options are:**
 
 <p style={{fontSize: "17px"}}><code>hideGestures(boolean hideGestures)</code><br /></p>

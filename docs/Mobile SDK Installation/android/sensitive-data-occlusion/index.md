@@ -57,7 +57,7 @@ Run the app once with full UXCam recording enabled, and go through all user flow
 | Helper class                       | Masks …                            | Keeps gestures? | When to choose                                                 |
 | ---------------------------------- | ---------------------------------- | --------------- | -------------------------------------------------------------- |
 | `UXCamAITextOcclusion`             | Any on-screen text                 | Optional        | You don’t know every field beforehand or the UI keeps changing |
-| `UXCamOverlay`                     | Solid colour (red by default)      | Optional        | You must *fully* cover PII and don’t care about screen context |
+| `UXCamOverlay`                     | Solid cover, red by default (custom colour from SDK v3.14.0) | Optional        | You must *fully* cover PII and don’t care about screen context |
 | `UXCamBlur`                        | Adjustable Gaussian blur (1-25)    | Optional        | You need to see layout & movement, but not the actual data     |
 | `UXCamOccludeAllTextFields`        | Every `EditText` on chosen screens | Always keeps    | Quick win if all PII sits in text fields                       |
 | `UXCam.occludeSensitiveView(view)` | One specific `View`                | Inherits        | Granular—ideal for a single card-number box                    |
@@ -123,6 +123,8 @@ UXCam.applyOcclusion(payOverlay);
 *Effect:* Every frame captured inside `PaymentActivity` is replaced by a red plate.\
 Touches are suppressed, guarding against key-logging.
 
+From SDK v3.14.0 you can choose the colour by adding `.color(Color.BLACK)` to the builder. The overlay is always opaque. On earlier versions it is always red.
+
 ![](https://files.readme.io/dad47be9ae16a42e3a3e5d6089fd48025936bf137d6dac8e2edd81c98553898e-image.png)
 
 <br />
@@ -163,6 +165,14 @@ UXCam.occludeSensitiveView(cardInput);
 ```
 
 *Effect:* Only the card box is hidden; the rest of the screen is visible, so you can still diagnose flow problems.
+
+To blur that view instead of covering it with a solid box (SDK v3.11.2+), or to change the box colour (SDK v3.12.1+), see [Blurred View Occlusion](https://developer.uxcam.com/docs/blurred-view-occlusion-android).
+
+> 📘 Register the view on every screen that shows it (SDK v3.13.0+)
+>
+> A view passed to `occludeSensitiveView` is masked in the Activity where you registered it. If that Activity recreates the view (same ID and class), it stays masked. Call `occludeSensitiveView` wherever the view is created: in each Activity, Fragment and dialog that shows it.
+>
+> Before v3.13.0 the mask also carried over to views with the same ID in other Activities. If you relied on that, add the call in those Activities when you upgrade.
 
 ***
 
