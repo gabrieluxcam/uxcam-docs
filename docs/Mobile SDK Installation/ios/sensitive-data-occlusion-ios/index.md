@@ -129,9 +129,11 @@ UXCam.start(with: config)
 ### Remove occlusion
 
 ```swift
-UXCam.removeOcclusion()            // everything
-UXCam.removeOcclusion(of: .blur)   // just blurs
+UXCam.removeOcclusion()            // every mask added with applyOcclusion
+UXCam.removeOcclusion(of: .blur)   // every blur added with applyOcclusion
 ```
+
+Both calls remove masks that were added with `applyOcclusion` while the app is running, on all screens. You can't remove one overlay or blur and keep another of the same type. Masks set in the start configuration are not affected.
 
 ***
 
