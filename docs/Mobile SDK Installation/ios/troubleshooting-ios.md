@@ -22,7 +22,7 @@ Before diving into specific issues, verify these basics:
 - [ ] Xcode version 14.0+ is installed
 - [ ] UXCam iOS SDK is latest version (Check [changelog](/docs/ios-sdk-change-log))
 - [ ] Valid UXCam app key is configured
-- [ ] Deployment target is iOS 12.0+
+- [ ] Deployment target is iOS 15.0+ (12.0+ for iOS SDK 3.12.0 and earlier)
 - [ ] Internet connectivity is available
 - [ ] App permissions are granted (if required)
 
@@ -48,11 +48,11 @@ https://github.com/uxcam/uxcam-ios
 ```
 
 3. **Check minimum iOS version** in project settings:
-   - Project → Deployment Info → iOS Deployment Target: 12.0+
+   - Project → Deployment Info → iOS Deployment Target: 15.0+ for iOS SDK 3.13.0 and later (12.0+ for 3.12.0 and earlier)
 
 ### CocoaPods Installation Failures (legacy, up to 3.12.0)
 
-<GitHubCallout type="warning">**3.12.0 is the last CocoaPods release.** CocoaPods stops accepting new releases on December 2, 2026, so new versions of the iOS SDK will be published only through Swift Package Manager. CocoaPods keeps installing 3.12.0 and earlier versions, but you will not get later fixes or features through CocoaPods. [Move to Swift Package Manager](https://developer.uxcam.com/docs/ios#moving-from-cocoapods-to-swift-package-manager).</GitHubCallout>
+<GitHubCallout type="warning">**3.12.0 is the last CocoaPods release.** From 3.13.0 the iOS SDK is published only through Swift Package Manager and requires iOS 15.0 or later. CocoaPods keeps installing 3.12.0 and earlier versions, but you will not get later fixes or features through CocoaPods. [Move to Swift Package Manager](https://developer.uxcam.com/docs/ios#moving-from-cocoapods-to-swift-package-manager).</GitHubCallout>
 
 **Symptoms:**
 ```bash
@@ -230,7 +230,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 1. **Use dedicated SwiftUI SDK**:
 ```swift
-// Add to Package.swift or use CocoaPods
+// Add to Package.swift
 dependencies: [
     .package(url: "https://github.com/uxcam/uxcam-swiftui", from: "3.11.0")
 ]

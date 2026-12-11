@@ -53,7 +53,7 @@ SCRIPT=$(/usr/bin/find "${BUILD_DIR%Build/}SourcePackages" -name uxcam-upload-sy
 
 ### For CocoaPods (legacy, up to 3.12.0)
 
-<GitHubCallout type="warning">**3.12.0 is the last CocoaPods release.** CocoaPods stops accepting new releases on December 2, 2026, so new versions of the iOS SDK will be published only through Swift Package Manager. CocoaPods keeps installing 3.12.0 and earlier versions, but you will not get later fixes or features through CocoaPods. [Move to Swift Package Manager](https://developer.uxcam.com/docs/ios#moving-from-cocoapods-to-swift-package-manager).</GitHubCallout>
+<GitHubCallout type="warning">**3.12.0 is the last CocoaPods release.** From 3.13.0 the iOS SDK is published only through Swift Package Manager and requires iOS 15.0 or later. CocoaPods keeps installing 3.12.0 and earlier versions, but you will not get later fixes or features through CocoaPods. [Move to Swift Package Manager](https://developer.uxcam.com/docs/ios#moving-from-cocoapods-to-swift-package-manager).</GitHubCallout>
 
 ```c
 SCRIPT=$(/usr/bin/find "${SRCROOT}" -name uxcam-upload-symbols.sh | head -n 1)

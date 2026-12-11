@@ -15,7 +15,7 @@ next:
 
 <JumpCallout to="#quick-start-only-a-couple-of-lines-of-code">Jump to Quickstart</JumpCallout>
 
-<GitHubCallout type="warning">**CocoaPods support ends with 3.12.0.** CocoaPods stops accepting new releases on December 2, 2026, so iOS SDK 3.12.0 is the last version published to CocoaPods. From the next release, the iOS SDK is available only through Swift Package Manager (SPM). If you use CocoaPods, you can stay on 3.12.0 or [move to SPM](#moving-from-cocoapods-to-swift-package-manager).</GitHubCallout>
+<GitHubCallout type="warning">**CocoaPods support ended with 3.12.0.** From 3.13.0, the iOS SDK is available only through Swift Package Manager (SPM) and requires iOS 15.0 or later. If you use CocoaPods, you can stay on 3.12.0 or [move to SPM](#moving-from-cocoapods-to-swift-package-manager).</GitHubCallout>
 
 # Integration Journey at a Glance
 
@@ -76,6 +76,8 @@ Let's get you started with the basics. With just a few lines of code, you'll be 
 
 - Choose **Up to Next Major Version** from `3.12.0`, then add the **UXCam** product to your app target.
 
+iOS SDK 3.13.0 and later need an iOS deployment target of 15.0 or later. If your app supports earlier iOS versions, choose **Exact Version** `3.12.0` instead.
+
 If you manage dependencies in a `Package.swift` file instead:
 
 ```swift
@@ -92,7 +94,7 @@ targets: [
 
 #### CocoaPods (legacy, up to 3.12.0)
 
-<GitHubCallout type="warning">**3.12.0 is the last CocoaPods release.** New versions of the iOS SDK will be published only through Swift Package Manager. CocoaPods keeps installing 3.12.0 and earlier versions, but you will not get later fixes or features through CocoaPods.</GitHubCallout>
+<GitHubCallout type="warning">**3.12.0 is the last CocoaPods release.** From 3.13.0 the iOS SDK is published only through Swift Package Manager and requires iOS 15.0 or later. CocoaPods keeps installing 3.12.0 and earlier versions, but you will not get later fixes or features through CocoaPods.</GitHubCallout>
 
 - Add UXCam to your `Podfile`:
 
