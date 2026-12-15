@@ -13,6 +13,14 @@ next:
 ---
 <br />
 
+### V. 3.0.0 - December 15, 2026
+
+* Updated the bundled iOS and Android SDKs.
+* Extended `enableSecureWindowCapture` support to iOS (previously Android-only).
+* Fixed a crash in `reportBugEvent` and resolved incomplete occlusion calls.
+* Flutter occlusion masks now stay in sync with captured frames.
+* Empty custom event names are now silently ignored instead of causing an error.
+* Now requires Flutter 3.41 or later; iOS integration requires iOS 15 or later and Swift Package Manager.
 ### V. 2.10.4 - December 2, 2026
 
 * Updated iOS SDK to 3.12.0 and Android SDK to 3.13.0.
