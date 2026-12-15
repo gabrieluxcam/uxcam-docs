@@ -13,6 +13,9 @@ next:
 ---
 ### SwiftUI
 
+### V. 3.13.1 (December 15, 2026)
+
+- Built on UXCam iOS 3.13.1.
 ### V. 3.12.0 (November 19, 2026)
 
 - Built on UXCam iOS 3.12.0.
