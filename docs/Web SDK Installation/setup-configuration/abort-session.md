@@ -38,7 +38,7 @@ What to expect:
 * The next full page load starts a new session. Single-page apps navigate without a page load, so reload the page yourself, as in the example.
 * User properties are not carried over to the new session. Set them again on each page load; calls made between `uxc.stopSession()` and the reload are ignored.
 * All sessions in the same browser keep the same anonymous user unless you call `uxc.setUserIdentity` with a different ID.
-* A page reload does **not** start a new session on its own; the session continues across reloads. Call `uxc.stopSession()` before the reload when you need a clean break.
+* Without `uxc.stopSession()`, a page reload does **not** start a new session; the session continues across reloads. Call `uxc.stopSession()` before the reload when you need a clean break.
 * If you might call it before the SDK has loaded, add `stopSession: function() { this.__t.push(['stopSession']); },` to the `window.uxc` object in the snippet. If the call is made before the SDK has loaded, no session starts until the page reloads.
 
 To stop recording the current session and prevent it from being uploaded, call `uxc.abort()`. Use it when a user withdraws consent, for internal or test traffic, or on pages you never want recorded.
