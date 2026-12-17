@@ -5,7 +5,6 @@ excerpt: >-
   website in load time, CPU, memory and network
 deprecated: false
 hidden: false
-icon: fa-solid fa-globe
 metadata:
   title: UXCam's Web SDK Performance & Data Usage
   description: >-
