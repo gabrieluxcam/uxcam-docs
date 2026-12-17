@@ -15,6 +15,13 @@ metadata:
 
 <br />
 
+### V. 6.1.0 - December 17, 2026
+
+* Added automatic screen tagging for React Navigation, Expo Router, and Wix Navigation — screen names are captured immediately and manual tags are attributed to the currently focused route.
+* Improved tracking of nested and remounted navigation trees, including correct attribution for popups and container swaps.
+* The UXCam iOS SDK can now be installed via CocoaPods or Swift Package Manager.
+* Fixed an issue where calling `resumeShortBreakForAnotherApp` threw an error.
+* Updated the bundled iOS and Android SDKs.
 ### V. 6.0.27 - November 19, 2026
 
 * Updated iOS SDK to 3.12.0 and Android SDK to 3.12.1
