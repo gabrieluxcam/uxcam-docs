@@ -19,7 +19,8 @@ This page explains how the UXCam Web SDK loads, records and uploads data, and wh
 <Callout icon="📘" theme="info">
   ### **In short**
 
-  * No measurable change to Core Web Vitals (LCP, CLS and INP)
+  * No measurable change to CLS, INP or Total Blocking Time
+  * On a slow mobile network, LCP can be about 0.1 s later while the SDK downloads. No change on a fast connection.
   * 62.7 KB on the first visit, cached after that
   * About 12 KB uploaded per minute on a typical page
   * About 1 MB of extra memory
@@ -56,22 +57,25 @@ Recording runs on the page's main thread. Flutter Web works differently. See [Fl
 | Browser     | Chrome 153                                          |
 | CPU         | Slowed down 4x (Lighthouse's default for mobile)    |
 | Network     | Slow 4G: 1.5 Mbps down, 0.7 Mbps up, 560 ms latency |
-| Test page   | A product listing page built for the test           |
+| Test page   | A product listing page built for the test. For page load: a stylesheet, a 168 KB hero image and an app script |
 | SDK version | 2.0.1                                               |
 | Date        | December 2026                                       |
 
 ## Page Load
 
-Median of 20 page loads each.
+Median of 30 cold page loads each, with the snippet before `</head>` as in the install guide. The hero image is the Largest Contentful Paint element.
 
-| Metric                   | Without UXCam | With UXCam |
-| :----------------------- | :------------ | :--------- |
-| First Contentful Paint   | 616 ms        | 612 ms     |
-| Largest Contentful Paint | 616 ms        | 612 ms     |
-| Cumulative Layout Shift  | 0             | 0          |
-| Total Blocking Time      | 0 ms          | 0 ms       |
+| Metric                   | Without UXCam | With UXCam | Difference          |
+| :----------------------- | :------------ | :--------- | :------------------ |
+| First Contentful Paint   | 1,900 ms      | 1,906 ms   | No measurable change |
+| Largest Contentful Paint | 3,212 ms      | 3,312 ms   | +100 ms (+3%)       |
+| Cumulative Layout Shift  | 0             | 0          | None                |
+| Total Blocking Time      | 15 ms         | 15 ms      | None                |
+| `load` event             | 3,208 ms      | 3,313 ms   | +105 ms             |
 
-The 4 ms gap is normal run-to-run variation, not a speed-up. On slow 4G, the `load` event fires about 0.66 s later with the SDK. Nothing on screen waits for it.
+* **Why LCP moves.** The SDK's entry file (19.9 KB) downloads at the same time as the hero image, so on slow 4G the image finishes about 0.1 s later. The SDK doesn't block rendering or the main thread.
+* **When it doesn't move.** If your LCP element is text, or finishes loading before the SDK file arrives, LCP doesn't change. On a fast connection, we measured no meaningful change to LCP (about 4 ms, within run-to-run variation) and the `load` event fired about 0.08 s later.
+* **What counts as a real change.** Loading the same page twice without the SDK gave results within ±4 ms of each other. Differences that small are run-to-run variation.
 
 ## During a Session
 
