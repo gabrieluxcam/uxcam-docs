@@ -19,7 +19,7 @@ This page explains how the UXCam Web SDK loads, records and uploads data, and wh
 <Callout icon="📘" theme="info">
   ### **In short**
 
-  * No measurable change to Core Web Vitals (LCP, CLS and INP)
+  * No measurable change to Core Web Vitals (CLS and INP). LCP can be about 0.1 s later on slow mobile networks only
   * 62.7 KB on the first visit, cached after that
   * About 12 KB uploaded per minute on a typical page
   * About 1 MB of extra memory
@@ -56,22 +56,22 @@ Recording runs on the page's main thread. Flutter Web works differently. See [Fl
 | Browser     | Chrome 153                                          |
 | CPU         | Slowed down 4x (Lighthouse's default for mobile)    |
 | Network     | Slow 4G: 1.5 Mbps down, 0.7 Mbps up, 560 ms latency |
-| Test page   | A product listing page built for the test           |
+| Test page   | A product listing page with a stylesheet, hero image and app script |
 | SDK version | 2.0.1                                               |
 | Date        | December 2026                                       |
 
 ## Page Load
 
-Median of 20 page loads each.
+Median of 30 page loads each.
 
 | Metric                   | Without UXCam | With UXCam |
 | :----------------------- | :------------ | :--------- |
-| First Contentful Paint   | 616 ms        | 612 ms     |
-| Largest Contentful Paint | 616 ms        | 612 ms     |
+| First Contentful Paint   | 1,900 ms      | 1,906 ms   |
+| Largest Contentful Paint | 3,212 ms      | 3,312 ms   |
 | Cumulative Layout Shift  | 0             | 0          |
-| Total Blocking Time      | 0 ms          | 0 ms       |
+| Total Blocking Time      | 15 ms         | 15 ms      |
 
-The 4 ms gap is normal run-to-run variation, not a speed-up. On slow 4G, the `load` event fires about 0.66 s later with the SDK. Nothing on screen waits for it.
+On slow 4G, the SDK file shares bandwidth with the page's main image, so it can appear about 0.1 s later. On fast connections there is no measurable change.
 
 ## During a Session
 
