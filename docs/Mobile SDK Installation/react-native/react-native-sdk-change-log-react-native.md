@@ -23,6 +23,15 @@ next:
 
 ### Recent Releases
 
+#### V. 6.1.0 - December 17, 2026
+* Added automatic screen tagging for React Navigation, Expo Router, and Wix Navigation
+* iOS installs through CocoaPods or Swift Package Manager. See [iOS setup](/docs/react-native#ios-setup)
+* **iOS 15.0 or later is required.** When upgrading from 6.0.x, remove any `pod 'UXCam'` line from your Podfile
+* Updated iOS SDK to 3.13.1 and Android SDK to 3.14.0
+
+#### V. 6.0.27 - November 19, 2026
+* Updated iOS SDK to 3.12.0 and Android SDK to 3.12.1
+
 #### V. 6.0.15 - April 3, 2026
 * Updated iOS SDK to 3.7.12 and Android SDK to 3.9.0
 
