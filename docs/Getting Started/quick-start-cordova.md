@@ -23,7 +23,7 @@ Get session recording working in your Cordova app in under 5 minutes.
 ## Prerequisites
 
 - Apache Cordova CLI
-- iOS deployment target 12.0+ / Android minSdkVersion 21+
+- cordova-ios 8.0.1+ with iOS deployment target 15.0+ / Android minSdkVersion 21+
 - A [UXCam account](https://app.uxcam.com/signup) with an app key
 
 ---

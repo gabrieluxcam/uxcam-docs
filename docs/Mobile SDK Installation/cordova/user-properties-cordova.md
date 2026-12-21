@@ -68,6 +68,6 @@ UXCam.setUserProperty("company_name","your-company")
 **API Parameters:**
 
 `propertyName`: The name of the property to attach to the user.\
-`value`: A value to associate with the property. String or Number are accepted for value.
+`value`: A value to associate with the property. String or Number are accepted for value. From plugin version 4.0.0, other value types are rejected with an error.
 
 > 🚧 Note: User IDs and properties are case sensitive. Please ensure consistent naming conventions when using them.

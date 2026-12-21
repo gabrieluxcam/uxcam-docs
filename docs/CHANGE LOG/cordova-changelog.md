@@ -15,15 +15,21 @@ next:
 
 ### V. 4.0.0 - December 21, 2026
 
-- Updated Android SDK to 3.14.0 and iOS SDK to 3.13.1; the iOS SDK is now delivered through Swift Package Manager.
-- Capacitor 6 is now the minimum supported Capacitor version.
-- iOS occlusion now applies only to the screens listed in your occlusion configuration, and occlusion type values are corrected so they are interpreted correctly by the native bridges.
-- Starting a new session while one is already recording is now handled gracefully.
-- Network logging (`enableNetworkLogging`) is now passed through to the Android SDK.
-- User property values now accept numbers; other unsupported value types are rejected before reaching the native bridge.
+- **Breaking:** The iOS SDK is now installed through Swift Package Manager. CocoaPods is no longer supported. If your iOS project can't use Swift packages, stay on 3.8.6.
+- **Breaking:** iOS requires cordova-ios 8.0.1 or later, or a Capacitor 6, 7 or 8 iOS project that uses Swift Package Manager, and a deployment target of iOS 15.0 or later. If your project's cordova-ios is earlier than 8.0.1, `cordova plugin add cordova-uxcam` installs 3.8.6.
+- **Breaking:** The `@capacitor/core` peer dependency now starts at 6.0.0. Apps on Capacitor 2 to 5 stay on 3.8.6.
+- Updated iOS SDK to 3.13.1 and Android SDK to 3.14.0.
+- `UXCamOcclusionType.Blur` and `UXCamOcclusionType.OccludeAllTextFields` now apply the occlusion their names say. Before, each applied the other. Apps that pass the numbers, for example `type: 3` for blur, see no change. `AITextOcclusion` now works on iOS as well as Android.
+- On iOS, `applyOcclusion` now covers only the screens listed in `screens`, as it already does on Android. An occlusion with `excludeMentionedScreens: true` still covers every screen on iOS when it is applied with `applyOcclusion`.
+- Android now applies `enableNetworkLogging` from `startWithConfiguration`. Before, Android ignored it.
+- `startWithConfiguration` and `startWithKey` called while a session is recording now return that session's URL and start nothing.
+- `setUserProperty` now accepts a number as the value. Other value types are rejected with an error.
+- Deprecated since 3.8.5, and to be removed in a future release: `optIntoSchematicRecordings`, `optOutOfSchematicRecordings` and `optInSchematicRecordingStatus`. Use `optIntoVideoRecordings`, `optOutOfVideoRecordings` and `optInVideoRecordingStatus`.
+- See [Upgrading to Cordova Plugin 4.0.0](/docs/cordova-upgrade-guide).
 ### V. 3.8.6 - December 4, 2026
 
 - Updated iOS SDK to 3.12.0 and Android SDK to 3.13.0.
+- This is the last version that installs the iOS SDK through CocoaPods.
 ### V. 3.8.5 - October 13, 2026
 
 - Updated iOS SDK to 3.11.1 and Android SDK to 3.11.2.

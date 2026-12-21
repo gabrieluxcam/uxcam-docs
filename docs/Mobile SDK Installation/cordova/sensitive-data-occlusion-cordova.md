@@ -97,11 +97,16 @@ If you prefer to manually handle occlusions in your app or [occlude specific vie
 You can configure different overlay options with the following:
 
 ```javascript
-// Apply an overlay to the entire screen
-UXCam.applyOcclusion();
+const overlay = {
+  type: 2, // 2 = overlay
+  screens: ["screen1", "screen2"] // optional, default all screens
+};
+
+// Apply the overlay
+UXCam.applyOcclusion(overlay);
 
 // Remove the overlay
-UXCam.removeOcclusion();
+UXCam.removeOcclusion(overlay);
 ```
 
 **Available overlay options are:**
@@ -136,11 +141,17 @@ This is useful to set all the occlusion/Blur from one place of the application w
 You can configure different options using the following:
 
 ```javascript
-// Apply a blur to a screen
-UXCam.applyBlur();
+const blur = {
+  type: 3, // 3 = blur
+  blurRadius: 20, // optional
+  screens: ["screen1", "screen2"] // optional, default all screens
+};
+
+// Apply the blur
+UXCam.applyOcclusion(blur);
 
 // Remove the blur
-UXCam.removeBlur();
+UXCam.removeOcclusion(blur);
 ```
 
 **Available blur options are:**
@@ -171,10 +182,10 @@ Similar to the new Overlay and Blur APIs:
 
 ```javascript
 // Apply an occlusion to all text fields
-UXCam.occludeAllTextFields();
+UXCam.occludeAllTextFields(true);
 
 // Stop occluding text fields
-UXCam.stopOccludingAllTextFields();
+UXCam.occludeAllTextFields(false);
 ```
 
 > **NOTE:** Please keep in mind that this API will only hide `TextFields`\
@@ -217,6 +228,21 @@ const configuration = {
 }
 UXCam.startWithConfiguration(configuration);
 ```
+
+The `type` of an occlusion is a number:
+
+| Type | Number |
+| :--- | :--- |
+| `OccludeAllTextFields` | 1 |
+| `Overlay` | 2 |
+| `Blur` | 3 |
+| `AITextOcclusion` | 4 |
+
+> 🚧 Changed in plugin version 4.0.0
+>
+> The names `UXCamOcclusionType.Blur` and `UXCamOcclusionType.OccludeAllTextFields` now apply the occlusion they say. Before 4.0.0 they were swapped, so each applied the other's occlusion. The numbers did not change: `type: 3` is blur before and after 4.0.0.
+>
+> On iOS, `applyOcclusion` now covers only the screens listed in `screens`. Before 4.0.0, iOS ignored the list and covered every screen.
 
 <br />
 
