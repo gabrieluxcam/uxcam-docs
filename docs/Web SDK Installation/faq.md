@@ -74,12 +74,6 @@ The SDK skips any visitor whose user agent contains one of these keywords. Match
 
 Because matching is by keyword, any user agent containing `bot` is skipped, including crawlers not named above (for example `AhrefsBot` or `GPTBot`).
 
-### 6. Does the Web SDK affect my website’s performance?
-
-Only slightly, and only on slow connections. In our tests, Cumulative Layout Shift, Interaction to Next Paint, Total Blocking Time and First Contentful Paint didn’t change. On a slow 4G mobile profile, Largest Contentful Paint came about 0.1 s later, because the SDK downloaded while a large hero image was still loading. On desktop, LCP didn’t change. The SDK loads asynchronously, so it doesn’t block rendering. It’s 62.7 KB on the first visit and cached after that, and recording uploads about 12 KB per minute on a typical page.
-
-For the full test results, data usage and what to expect on very large pages, see [Web SDK Performance & Data Usage](https://developer.uxcam.com/docs/web-sdk-performance).
-
 **Other checks**
 
 The SDK also skips the visit when:
@@ -91,6 +85,12 @@ The SDK also skips the visit when:
 > 📘 **Testing your installation**
 >
 > Sessions from Playwright, Selenium, Puppeteer, Lighthouse, and similar tools are not recorded. To confirm that UXCam is working, open your site in a regular browser window.
+
+### 6. Does the Web SDK affect my website’s performance?
+
+Only slightly, and only on slow connections. In our tests, Cumulative Layout Shift, Interaction to Next Paint, Total Blocking Time and First Contentful Paint didn’t change. On a slow 4G mobile profile, Largest Contentful Paint came about 0.1 s later, because the SDK downloaded while a large hero image was still loading. On desktop, LCP didn’t change. The SDK loads asynchronously, so it doesn’t block rendering. It’s 62.7 KB on the first visit and cached after that, and recording uploads about 12 KB per minute on a typical page.
+
+For the full test results, data usage and what to expect on very large pages, see [Web SDK Performance & Data Usage](https://developer.uxcam.com/docs/web-sdk-performance).
 
 ## Support
 
