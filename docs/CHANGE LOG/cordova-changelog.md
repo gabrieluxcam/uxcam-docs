@@ -13,6 +13,14 @@ next:
 ---
 ### Cordova
 
+### V. 4.0.0 - December 21, 2026
+
+- Updated Android SDK to 3.14.0 and iOS SDK to 3.13.1; the iOS SDK is now delivered through Swift Package Manager.
+- Capacitor 6 is now the minimum supported Capacitor version.
+- iOS occlusion now applies only to the screens listed in your occlusion configuration, and occlusion type values are corrected so they are interpreted correctly by the native bridges.
+- Starting a new session while one is already recording is now handled gracefully.
+- Network logging (`enableNetworkLogging`) is now passed through to the Android SDK.
+- User property values now accept numbers; other unsupported value types are rejected before reaching the native bridge.
 ### V. 3.8.6 - December 4, 2026
 
 - Updated iOS SDK to 3.12.0 and Android SDK to 3.13.0.
