@@ -24,7 +24,7 @@ Add session recordings, heat maps, and user journey analytics to your React Nati
 - React Native 0.68+ or Expo SDK 47+
 - Node.js 16+ with npm or yarn
 - UXCam account with app key ([sign up](https://uxcam.com))
-- iOS deployment target 12.0+ / Android minSdkVersion 21+
+- iOS deployment target 15.0+ / Android minSdkVersion 21+
 
 > 📘 **Expo projects** require EAS Build for native modules. See our [Expo Installation Guide](/docs/expo-installation-react-native) for the complete setup.
 
@@ -42,11 +42,74 @@ Add session recordings, heat maps, and user journey analytics to your React Nati
           `}
 </Terminal>
 
-For iOS, install CocoaPods dependencies:
+### iOS setup
+
+From `react-native-ux-cam` 6.1.0, iOS 15.0 or later is required.
+
+On iOS, `react-native-ux-cam` installs the UXCam iOS SDK for you, through CocoaPods or Swift Package Manager (SPM). Don't add UXCam to your app yourself. Use the tab that matches your project:
+
+- **CocoaPods:** your project has an `ios/Podfile`. This is every app on React Native 0.88 or older, and 0.89+ apps created with `--skip-spm` or upgraded from an older version.
+- **Swift Package Manager:** your app is on React Native 0.89+ in SwiftPM mode, the default for new apps.
+
+<Tabs>
+<Tab title="CocoaPods">
+
+1. In `ios/Podfile`, make sure the iOS version is 15.0 or later. React Native 0.75 and older default to a lower version.
+
+```ruby
+platform :ios, '15.0'
+```
+
+2. Install pods:
 
 ```bash
-cd ios && pod install && cd ..
+cd ios && pod install
 ```
+
+The first `pod install` downloads the UXCam iOS SDK (about 36 MB) from GitHub and prints `[RNUxcam] Downloading the UXCam iOS SDK …`. Later installs use a local cache.
+
+</Tab>
+<Tab title="Swift Package Manager">
+
+There is no `pod install` step. Sync Swift packages, or build the app:
+
+```bash
+npx react-native spm
+```
+
+Xcode resolves the [uxcam-ios](https://github.com/uxcam/uxcam-ios) Swift package on the first build. In Xcode, **Package Dependencies** now lists `uxcam-ios`. Don't add the `uxcam-ios-sdk` package yourself: the app would link two copies of UXCam.
+
+</Tab>
+</Tabs>
+
+<GitHubCallout type="warning">**Upgrading from 6.0.x?** Remove any `pod 'UXCam'` line from `ios/Podfile`, set `platform :ios, '15.0'` (and the app's iOS Deployment Target to 15.0 in Xcode), then run `cd ios && pod install`.</GitHubCallout>
+
+<Accordion title="Troubleshooting iOS installation">
+
+| `pod install` says | Fix |
+|---|---|
+| `adds the UXCam pod` … `remove that line and run pod install again` | Delete the `pod 'UXCam'` line from `ios/Podfile`. |
+| `react-native-ux-cam needs iOS 15.0 or later` | Set `platform :ios, '15.0'` in `ios/Podfile` and iOS Deployment Target 15.0 in Xcode. |
+| `could not download` | Your build can't reach GitHub. Use the variables below. |
+
+For CI, offline builds or builds behind a proxy, set one of these when you run `pod install`:
+
+| Variable | Use |
+|---|---|
+| `UXCAM_IOS_SDK_ZIP` | Path to a downloaded `UXCam.xcframework.zip`, used instead of downloading. |
+| `UXCAM_IOS_SDK_URL` | Download URL to use instead of GitHub, such as an internal mirror. |
+| `UXCAM_IOS_SDK_CACHE_DIR` | Cache folder instead of `~/Library/Caches/react-native-ux-cam`. Cache it between CI builds. |
+
+The zip for each release is at `https://github.com/uxcam/uxcam-ios/releases/download/<version>/UXCam.xcframework.zip`.
+
+</Accordion>
+
+#### Switching between CocoaPods and Swift Package Manager
+
+`react-native-ux-cam` itself needs no change either way.
+
+- **CocoaPods to SPM** (React Native 0.89+): remove any `pod 'UXCam'` line from `ios/Podfile`, run `npx react-native spm add --deintegrate`, then build the app.
+- **SPM back to CocoaPods:** run `npx react-native spm deinit`, then `cd ios && pod install`.
 
 ## Step 2: Initialize UXCam
 
@@ -61,7 +124,7 @@ const App = () => {
 
     const configuration = {
       userAppKey: 'YOUR_API_KEY',
-      enableAutomaticScreenNameTagging: false, // Manual tagging recommended for RN
+      enableAutomaticScreenNameTagging: false, // Native class-name tagging gives generic names in RN
       enableImprovedScreenCapture: true,
     };
 
@@ -76,7 +139,9 @@ export default App;
 
 ## Step 3: Tag Your Screens
 
-React Native requires manual screen tagging. Use `useFocusEffect` with React Navigation:
+React Native renders every screen inside the same native container, so UXCam needs screen names from your app. You can tag screens yourself, as below, or, from `react-native-ux-cam` 6.1.0, let UXCam take the names from your navigation library. See [Tagging Screens](/docs/screen-tagging-react-native) for both.
+
+To tag a screen yourself, use `useFocusEffect` with React Navigation:
 
 ```javascript screens/HomeScreen.js
 import { useFocusEffect } from '@react-navigation/native';
