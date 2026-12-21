@@ -26,13 +26,19 @@ Use this page if your app already uses `cordova-uxcam` 3.x. For a new install, s
 
 You also need Xcode 15 or later.
 
-Capacitor 9 is not supported yet. If your app is on Capacitor 9, or your project can't meet the requirements above, see [Staying on an older version](#staying-on-an-older-version).
+Capacitor 9 is not supported yet. If your project can't meet the requirements above, see [Staying on an older version](#staying-on-an-older-version).
 
 Version 4.0.0 uses UXCam iOS SDK 3.13.1 and Android SDK 3.14.0.
 
 ## Upgrade a Cordova App
 
-1. **Check your cordova-ios version**
+1. **Remove the 3.x plugin**
+
+   ```bash
+   cordova plugin remove cordova-uxcam
+   ```
+
+2. **Check your cordova-ios version**
 
    ```bash
    cordova platform ls
@@ -45,7 +51,7 @@ Version 4.0.0 uses UXCam iOS SDK 3.13.1 and Android SDK 3.14.0.
    cordova platform add ios@latest
    ```
 
-2. **Set the deployment target**
+3. **Set the deployment target**
 
    In your `config.xml` file:
 
@@ -55,14 +61,13 @@ Version 4.0.0 uses UXCam iOS SDK 3.13.1 and Android SDK 3.14.0.
    </platform>
    ```
 
-3. **Update the plugin**
+4. **Add version 4.0.0**
 
    ```bash
-   cordova plugin remove cordova-uxcam
    cordova plugin add cordova-uxcam@4.0.0
    ```
 
-4. **Build your iOS app**
+5. **Build your iOS app**
 
    There is no CocoaPods or `pod install` step for UXCam. The first iOS build downloads the UXCam iOS SDK from [github.com/uxcam/uxcam-ios](https://github.com/uxcam/uxcam-ios), so your build machine needs access to GitHub.
 
@@ -70,7 +75,7 @@ Version 4.0.0 uses UXCam iOS SDK 3.13.1 and Android SDK 3.14.0.
 
 1. **Check your Capacitor version**
 
-   Version 4.0.0 works with Capacitor 6, 7 and 8.
+   Version 4.0.0 needs Capacitor 6, 7 or 8.
 
 2. **Check that your iOS project uses Swift Package Manager**
 
