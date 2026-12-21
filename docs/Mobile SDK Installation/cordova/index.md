@@ -188,7 +188,7 @@ This should resolve the error, and your integration should complete successfully
 <Accordion title="iOS build fails after upgrading to 4.0.0">
 Find what you see below, then apply the fix.
 
-**The install stops with `Plugin doesn't support this project's cordova-ios version`**
+**Cordova warns `Plugin doesn't support this project's cordova-ios version` and skips the plugin on iOS**
 
 Your project uses cordova-ios earlier than 8.0.1. Run `cordova platform rm ios`, then `cordova platform add ios@latest`. Or install `cordova-uxcam@3.8.6`.
 
@@ -210,7 +210,7 @@ Your iOS project uses CocoaPods. Move it to Swift Package Manager, or install `c
 
 **Xcode can't resolve Swift packages on Capacitor 9**
 
-Version 4.0.0 supports Capacitor 6, 7 and 8. Capacitor 9 is not supported yet.
+Version 4.0.0 needs Capacitor 6, 7 or 8. Capacitor 9 is not supported yet.
 
 See [Upgrading to Cordova Plugin 4.0.0](/docs/cordova-upgrade-guide) for the full steps.
 </Accordion>
