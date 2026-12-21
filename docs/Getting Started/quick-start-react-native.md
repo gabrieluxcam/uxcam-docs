@@ -23,10 +23,10 @@ Get session recording working in your React Native app in under 5 minutes.
 ## Prerequisites
 
 - React Native 0.68+ or Expo SDK 47+
-- iOS deployment target **15.0+** / Android minSdkVersion 21+
+- iOS deployment target **15.0+** with CocoaPods, **15.1+** with Swift Package Manager / Android minSdkVersion 21+
 - A [UXCam account](https://app.uxcam.com/signup) with an app key
 
-<GitHubCallout type="note">**Using Expo?** Managed workflow requires EAS Build. Set the iOS deployment target to 15.0 or later with `expo-build-properties` (`"ios": { "deploymentTarget": "15.0" }`). See our [Expo installation guide](/docs/expo-installation-react-native) for details.</GitHubCallout>
+<GitHubCallout type="note">**Using Expo?** Managed workflow requires EAS Build. Expo SDK 53 and later already build for iOS 15.1 or later, so there is nothing to change. If you set the iOS deployment target yourself, keep it at 15.1 or later: on Expo SDK 56 and later, use Expo's built-in `ios.deploymentTarget` in `app.json`. See our [Expo installation guide](/docs/expo-installation-react-native) for details and for older Expo SDKs.</GitHubCallout>
 
 ---
 
@@ -45,7 +45,7 @@ Get session recording working in your React Native app in under 5 minutes.
 On iOS, `react-native-ux-cam` installs the UXCam iOS SDK for you, through CocoaPods or Swift Package Manager (SPM). Don't add UXCam to your app yourself. Use the tab that matches your project:
 
 - **CocoaPods:** your project has an `ios/Podfile`. This is every app on React Native 0.88 or older, and 0.89+ apps created with `--skip-spm` or upgraded from an older version.
-- **Swift Package Manager:** your app is on React Native 0.89+ in SwiftPM mode, the default for new apps.
+- **Swift Package Manager:** your app is on React Native 0.89+ in SwiftPM mode, the default for new apps. This path needs the New Architecture and iOS 15.1 or later.
 
 <Tabs>
 <Tab title="CocoaPods">
@@ -67,6 +67,8 @@ The first `pod install` downloads the UXCam iOS SDK (about 36 MB) from GitHub an
 </Tab>
 <Tab title="Swift Package Manager">
 
+Swift Package Manager needs React Native's New Architecture and iOS 15.1 or later. Make sure the app's **iOS Deployment Target** in Xcode is 15.1 or later.
+
 There is no `pod install` step. Sync Swift packages, or build the app:
 
 ```bash
@@ -78,7 +80,7 @@ Xcode resolves the [uxcam-ios](https://github.com/uxcam/uxcam-ios) Swift package
 </Tab>
 </Tabs>
 
-<GitHubCallout type="warning">**Upgrading from 6.0.x?** Remove any `pod 'UXCam'` line from `ios/Podfile`, set `platform :ios, '15.0'` (and the app's iOS Deployment Target to 15.0 in Xcode), then run `cd ios && pod install`.</GitHubCallout>
+<GitHubCallout type="warning">**Upgrading from 6.0.x?** Remove any `pod 'UXCam'` line from `ios/Podfile`, set `platform :ios, '15.0'` (and the app's iOS Deployment Target to 15.0 in Xcode), then run `cd ios && pod install`. If your app must support iOS versions below 15, stay on `react-native-ux-cam` 6.0.27.</GitHubCallout>
 
 <Accordion title="Troubleshooting iOS installation">
 
