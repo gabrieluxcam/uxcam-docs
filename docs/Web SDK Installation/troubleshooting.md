@@ -5,15 +5,16 @@ hidden: false
 metadata:
   robots: index
 ---
-> 🚧 You've Installed UXCam but did not receive sessions yet?
->
-> Please ensure that:
->
-> * You've **replaced 'Your\_App\_Key'** at the bottom of the snippet with the app key located in your [UXCam platform](https://app.uxcam.com/integration)
-> * Your **plan includes web session recording.**\
->   You can request a **web trial** by clicking on Request Trial on your subscription page or simply by reaching out to our support team via [team@uxcam.com](mailto:team@uxcam.com).
-> * You're **testing in a regular browser**, not an automated or headless one such as Playwright, Selenium, Puppeteer, or Lighthouse.\
->   The SDK does not run for bots, crawlers, or automated browsers. See the full list in the [FAQ](/docs/faq).
+<Callout icon="🚧" theme="warn">
+  ### You've Installed UXCam but did not receive sessions yet?
+
+  Please ensure that:
+
+  * You've **replaced 'Your_App_Key'** at the bottom of the snippet with the app key located in your [UXCam platform](https://app.uxcam.com/integration)
+  * Your **plan includes web session recording.**<br />You can request a **web trial** by clicking on Request Trial on your subscription page or simply by reaching out to our support team via [team@uxcam.com](mailto:team@uxcam.com).
+  * You're **testing in a regular browser**, not an automated or headless one such as Playwright, Selenium, Puppeteer, or Lighthouse.<br />The SDK does not run for bots, crawlers, or automated browsers. See the full list in the [FAQ](https://developer.uxcam.com/docs/faq).
+  * Your browser **isn’t blocking the UXCam script**.<br />Some ad blockers and privacy extensions block the SDK. Your website keeps working, but the session isn’t recorded. Test with these extensions turned off.
+</Callout>
 
 ## Resolving CORS Issues for UXCam Session Replays
 
