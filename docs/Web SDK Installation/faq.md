@@ -12,7 +12,9 @@ next:
 ---
 ### 1. What defines the beginning and end of a session?
 
-A session begins as soon as the page loads and the UXCam Web SDK starts recording. There’s no defined inactivity timeout, but if no data is received from the client for 5 minutes, the session is automatically ended and the recording is uploaded.
+A session begins as soon as the page loads and the UXCam Web SDK starts recording. No user interaction is needed. Navigating between pages in the same tab continues the same session. Recording data is uploaded while the session runs, in chunks every 30 seconds or every 384 KB, whichever comes first.
+
+A session ends after 5 minutes without user interaction. Clicks, taps, key presses, form submits and orientation changes reset the timer. DOM changes on their own, such as animations or carousels, don’t, so an idle open tab still ends after 5 minutes. After a timeout, the next session starts on the visitor’s next click, key press, scroll, mouse move or touch.
 
 **“No data” can mean:**
 
@@ -71,6 +73,12 @@ The SDK skips any visitor whose user agent contains one of these keywords. Match
 | Uptime monitoring | `pingdom`, `uptimerobot`, `statuscake` |
 
 Because matching is by keyword, any user agent containing `bot` is skipped, including crawlers not named above (for example `AhrefsBot` or `GPTBot`).
+
+### 6. Does the Web SDK affect my website’s performance?
+
+Only slightly, and only on slow connections. In our tests, Cumulative Layout Shift, Interaction to Next Paint, Total Blocking Time and First Contentful Paint didn’t change. On a slow 4G mobile profile, Largest Contentful Paint came about 0.1 s later, because the SDK downloaded while a large hero image was still loading. On desktop, LCP didn’t change. The SDK loads asynchronously, so it doesn’t block rendering. It’s 62.7 KB on the first visit and cached after that, and recording uploads about 12 KB per minute on a typical page.
+
+For the full test results, data usage and what to expect on very large pages, see [Web SDK Performance & Data Usage](https://developer.uxcam.com/docs/web-sdk-performance).
 
 **Other checks**
 
