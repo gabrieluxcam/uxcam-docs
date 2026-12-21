@@ -79,7 +79,22 @@ Version 4.0.0 uses UXCam iOS SDK 3.13.1 and Android SDK 3.14.0.
 
 2. **Check that your iOS project uses Swift Package Manager**
 
-   If there is a `Podfile` in `ios/App`, the project uses CocoaPods. Move it to Swift Package Manager first (see [Capacitor's Swift Package Manager guide](https://capacitorjs.com/docs/ios/spm)), or [stay on 3.8.6](#staying-on-an-older-version).
+   If there is a `Podfile` in `ios/App`, the project uses CocoaPods. Move it to Swift Package Manager first, or [stay on 3.8.6](#staying-on-an-older-version).
+
+   To move it, back up your project, then run Capacitor's migration tool in the root of your project:
+
+   ```bash
+   npx cap spm-migration-assistant
+   ```
+
+   The tool runs `pod deintegrate`, which removes CocoaPods from the Xcode project, and deletes the `Podfile`, `Podfile.lock` and `App.xcworkspace`. One manual step in Xcode remains. Follow [Capacitor's Swift Package Manager guide](https://capacitorjs.com/docs/ios/spm) to finish.
+
+   The old CocoaPods setup must be gone before you build. If you move the project by hand, run `pod deintegrate` yourself in `ios/App`:
+
+   ```bash
+   cd ios/App
+   pod deintegrate
+   ```
 
 3. **Update the plugin**
 
