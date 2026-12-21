@@ -52,6 +52,10 @@ After the initial integration, UXCam automatically collects a variety of user in
 
 If your website uses a Content Security Policy (CSP), you'll need to explicitly allow UXCam resources for the Web SDK to function properly. Without this, session recordings and script loading may be blocked. ➜ [Learn how to configure your CSP to safely enable UXCam in our Content Security Policy setup guide](https://developer.uxcam.com/docs/configure-content-security-policy-csp)
 
+# Performance
+
+The Web SDK loads asynchronously and doesn’t block your page from rendering. It’s 62.7 KB on the first visit and is cached after that, and it uploads about 12 KB per minute on a typical page. ➜ [See the full performance test results and data usage](https://developer.uxcam.com/docs/web-sdk-performance)
+
 ## Support
 
 For questions or support, reach out to us at [team@uxcam.com](mailto:team@uxcam.com).
