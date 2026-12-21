@@ -22,7 +22,7 @@ Before diving into specific issues:
 - [ ] Cordova CLI is installed and up to date
 - [ ] UXCam plugin is latest version
 - [ ] Valid UXCam app key is configured
-- [ ] iOS deployment target is 12.0+ / Android minSdkVersion is 21+
+- [ ] iOS deployment target is 15.0+ / Android minSdkVersion is 21+
 - [ ] `deviceready` event is properly handled
 
 ---
@@ -70,15 +70,28 @@ Open `platforms/ios/YourApp.xcworkspace` in Xcode and configure signing.
 
 **Minimum iOS Version Error:**
 ```
-The iOS deployment target is set to 10.0, but the minimum is 12.0
+The iOS deployment target is set to 10.0, but the minimum is 15.0
 ```
 
 **Solution** - Update `config.xml`:
 ```xml
 <platform name="ios">
-    <preference name="deployment-target" value="12.0" />
+    <preference name="deployment-target" value="15.0" />
 </platform>
 ```
+
+### iOS Build Fails After Upgrading to 4.0.0
+
+Version 4.0.0 of the plugin installs the UXCam iOS SDK through Swift Package Manager instead of CocoaPods. See [Upgrading to Cordova Plugin 4.0.0](/docs/cordova-upgrade-guide) for the full steps.
+
+| What you see | Fix |
+| :--- | :--- |
+| The install stops with `Plugin doesn't support this project's cordova-ios version` | Your project uses cordova-ios earlier than 8.0.1. Run `cordova platform rm ios`, then `cordova platform add ios@latest`. Or install `cordova-uxcam@3.8.6`. |
+| The build says UXCam needs a higher minimum iOS version | Set the deployment target to 15.0: in `config.xml` for Cordova, or in Xcode for Capacitor. |
+| The build reports duplicate UXCam symbols, or still uses the UXCam pod | Files from the 3.x CocoaPods install are still in the project. For Cordova, remove the iOS platform and add it again. |
+| Xcode can't fetch the uxcam-ios package | Check that your machine or CI can reach github.com. Then in Xcode choose **File > Packages > Reset Package Caches** and build again. |
+| The app logs `"UXCam" plugin is not implemented on ios` (Capacitor) | Your iOS project uses CocoaPods. Move it to Swift Package Manager, or install `cordova-uxcam@3.8.6`. |
+| Xcode can't resolve Swift packages on Capacitor 9 | Version 4.0.0 supports Capacitor 6, 7 and 8. Capacitor 9 is not supported yet. |
 
 ### Android Build Fails
 
