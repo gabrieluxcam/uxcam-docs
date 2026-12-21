@@ -63,7 +63,7 @@ script-src  https://websdk-recording.uxcam.com;
 connect-src https://websdk-recording.uxcam.com https://*.eu.verifysession.uxcam.com wss://websdk-eu.uxcam.com https://websdk-eu.uxcam.com https://chunk-data-eu-west-1.uxcam.com https://sp-api-alt-eu.uxcam.com;
 ```
 
-`https://*.verifysession.uxcam.com `is required even if you don't use wildcards elsewhere, because each app connects to its own verification host.
+`https://*.eu.verifysession.uxcam.com or/and https://*.us.verifysession.uxcam.com `is required even if you don't use wildcards elsewhere, because each app connects to its own verification host.
 
 ### Example CSP
 
@@ -74,3 +74,21 @@ content-security-policy: default-src 'self' https://*.intercom.io https://*.uxca
 ```
 
 This example includes UXCam alongside other tools like Intercom.
+
+<br />
+
+***
+
+<br />
+
+# Firewalls, proxies and network allowlists
+
+If your network filters traffic (Through a tool, corporate proxy, or a locked-down kiosk), allow UXCam there too, not only in your CSP.
+
+Some of these tools read \*.uxcam.com as one level only, for example verify.uxcam.com, but not abc123.us.verifysession.uxcam.com. If yours works this way, either:
+
+Allow uxcam.com subdomains at any depth, or add this entry based on your app's region:<br />
+
+If US: `*.us.verifysession.uxcam.com`<br />If EU: \*`.eu.verifysession.uxcam.com`
+
+Also allow the other hosts for your region listed here: If you can't use wildcards.&#x20;
