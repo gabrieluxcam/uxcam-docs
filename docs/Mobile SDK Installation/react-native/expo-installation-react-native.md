@@ -30,6 +30,46 @@ So in case you have an Expo application and want to check the possibility of int
 
 3. Add UXCam in your application - You can follow the instructions listed in [here](https://developer.uxcam.com/docs/react-native).
 
+   From `react-native-ux-cam` 6.1.0, iOS 15.0 or later is required. Use 15.1 or later, which covers both ways the package can install on iOS. If your app must support iOS versions below 15, stay on `react-native-ux-cam` 6.0.27.
+
+   - **Expo SDK 53 and later** already build for iOS 15.1 or later (16.4 or later from Expo SDK 56). You have nothing to change.
+   - **If you set the iOS deployment target yourself on Expo SDK 56 or later**, use Expo's built-in `ios.deploymentTarget` in `app.json` / `app.config.js`, and keep the value at 15.1 or later:
+
+   ```json
+   {
+     "expo": {
+       "ios": {
+         "deploymentTarget": "16.4"
+       }
+     }
+   }
+   ```
+
+   - **Expo SDK 55 and older** do not have the built-in property. If your Expo SDK builds for an iOS version below 15.1, raise it with the `expo-build-properties` plugin:
+
+   ```bash
+   npx expo install expo-build-properties
+   ```
+
+   ```json
+   {
+     "expo": {
+       "plugins": [
+         [
+           "expo-build-properties",
+           {
+             "ios": {
+               "deploymentTarget": "15.1"
+             }
+           }
+         ]
+       ]
+     }
+   }
+   ```
+
+   The package installs the UXCam iOS SDK itself. Do not add `pod 'UXCam'` to the iOS project.
+
 4. Run your build - For this you can do:
    ```bash
    //Android

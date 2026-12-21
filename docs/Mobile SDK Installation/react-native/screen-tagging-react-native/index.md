@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: 'Screen Tagging - UXCam React Native SDK'
   description: >-
-    Configure manual screen tagging in React Native to unlock heat-maps, funnels
+    Configure screen tagging in React Native to unlock heat-maps, funnels
     and journey analytics.
   robots: index
 next:
@@ -16,20 +16,23 @@ Good screen names turn raw replays into **actionable heat-maps**, **screen analy
 
 ## Automatic vs Manual Tagging
 
-| Tagging Method | React Native Support | Recommendation |
-|----------------|----------------------|----------------|
-| **Automatic Screen Tagging** | ❌ Not reliable — React Native navigation doesn't expose native screen changes | Not recommended |
-| **Manual Screen Tagging** | ✅ Fully supported and reliable | **Strongly recommended** |
+React Native renders every screen inside the same native container, so the native SDKs only see generic names such as `RNSScreen` or `MainActivity`. UXCam needs the screen names from your app.
 
-> ⚠️ **Important**: For React Native, **manual tagging is strongly recommended**. Unlike native iOS/Android apps, React Native screens are JavaScript-based and don't trigger native screen lifecycle events that automatic tagging depends on.
+| Tagging Method | React Native Support | Notes |
+|----------------|----------------------|-------|
+| **Native automatic tagging** (`enableAutomaticScreenNameTagging: true`) | ❌ Gives generic native names | Turn it off |
+| **Automatic tagging from your navigation library** (`react-native-ux-cam` 6.1.0 and later) | ✅ React Navigation 7. 🟡 Beta: React Navigation 6, Expo Router, react-native-navigation (Wix) | Register your navigation once and each screen is tagged with its route name |
+| **Manual Screen Tagging** (`RNUxcam.tagScreenName`) | ✅ Supported on every version | Works without a navigation library. A manual tag always wins over an automatic one |
 
 ```javascript
 const configuration = {
   userAppKey: 'YOUR_API_KEY',
-  enableAutomaticScreenNameTagging: false, // Manual control recommended
+  enableAutomaticScreenNameTagging: false, // Native class-name tagging gives generic names in RN
   enableImprovedScreenCapture: true,
 };
 ```
+
+From `react-native-ux-cam` 6.1.0 you can register your navigation library once, and UXCam tags each screen with its route name. Screens that call `RNUxcam.tagScreenName(...)` keep their manual name. The setup is in the [package README](https://github.com/uxcam/react-native-ux-cam/blob/main/uxcam-react-wrapper/README.md#automatic-screen-tagging). The rest of this page covers manual tagging.
 
 ## Basic Screen Tagging
 
@@ -121,7 +124,7 @@ A solid screen-naming strategy makes **PII masking** and **heat-map analysis** f
 |-------|----------------|----------|
 | **0 s screens** | Duplicate tag same frame | Debounce manual call or check re-renders |
 | **Screen missing** | Navigation path not handled | Add `useScreenTracking()` to the screen |
-| **Generic names** | Using auto-tagging | Set `enableAutomaticScreenNameTagging: false` |
+| **Generic names** (`RNSScreen`, `MainActivity`) | Native automatic tagging is on | Set `enableAutomaticScreenNameTagging: false` |
 | **Rapid duplicates** | Tab switching < 300 ms | Add debounce to tag logic |
 
 ***
