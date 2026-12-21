@@ -701,6 +701,20 @@ const monitorUXCamPerformance = () => {
 
 ## 7) Build and Deployment Issues
 
+### Issue: iOS `pod install` stops with an `[RNUxcam]` message (6.1.0 and later)
+
+From `react-native-ux-cam` 6.1.0, the package installs the UXCam iOS SDK itself during `pod install`. CocoaPods reports a problem as an invalid `RNUxcam.podspec` file, with a message that starts with `[RNUxcam]`. Find the message below.
+
+| Message contains | Cause | Fix |
+| --- | --- | --- |
+| `adds the UXCam pod` | The Podfile still has a `pod 'UXCam'` line from an earlier setup. The app would link two copies of the SDK. | Remove that line from `ios/Podfile` and run `pod install` again. |
+| `needs iOS 15.0 or later` | The Podfile sets an iOS version below 15.0. | Set `platform :ios, '15.0'` in `ios/Podfile` and the app's **iOS Deployment Target** to 15.0 or later in Xcode, then run `pod install` again. |
+| `could not download` | The build machine cannot reach the uxcam-ios GitHub release (CI, offline, proxy). | Check the network connection, or download `UXCam.xcframework.zip` and set `UXCAM_IOS_SDK_ZIP` to its path. You can also set `UXCAM_IOS_SDK_URL` to an internal mirror. |
+| `does not match its checksum` | The downloaded or supplied zip is not the file of that SDK release. | Use the `UXCam.xcframework.zip` of the exact SDK version named in the message. |
+| `could not unpack the UXCam iOS SDK` | `pod install` cannot write into `node_modules/react-native-ux-cam`. | Give `pod install` write access to that folder. |
+
+See [iOS setup](/docs/react-native#ios-setup) for the full steps.
+
 ### Issue: "ProGuard/R8 obfuscation conflicts"
 
 **Symptoms:**
