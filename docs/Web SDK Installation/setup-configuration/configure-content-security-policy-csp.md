@@ -23,13 +23,13 @@ This directive allows:
 
 * https\://\*.uxcam.com: To load UXCam’s scripts and resources.
 * https\://\*.uxcam-storage.com: To upload session recording data to UXCam.
-* wss\://\*.uxcam.com: To enable WebSocket connections used by the SDK.
+* wss\://\*.uxcam.com: For the WebSocket connection the SDK uses as a fallback. By default, recording data is uploaded over HTTPS.
 
 <br />
 
 ## **Important**
 
-If your CSP also defines `connect-src`, add `https://.uxcam-storage.com`_&#x20;and&#x20;_`wss://.uxcam.com `there too. When connect-src is set, browsers use it instead of default-src for uploads and WebSocket connections.
+If your CSP also defines `connect-src`, add `https://*.uxcam-storage.com` and `wss://*.uxcam.com` there too. When `connect-src` is set, browsers use it instead of `default-src` for uploads and WebSocket connections.
 
 ### Example CSP
 
