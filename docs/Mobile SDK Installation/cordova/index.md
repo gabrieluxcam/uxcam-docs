@@ -198,7 +198,7 @@ Set the deployment target to 15.0: in `config.xml` for Cordova, or in Xcode for 
 
 **The build reports duplicate UXCam symbols, or still uses the UXCam pod**
 
-Files from the 3.x CocoaPods install are still in the project. For Cordova, remove the iOS platform and add it again.
+Files from the 3.x CocoaPods install are still in the project. For Cordova, remove the iOS platform and add it again. For Capacitor, run `pod deintegrate` in `ios/App` to remove CocoaPods from the Xcode project, delete the `Podfile`, `Podfile.lock` and `App.xcworkspace` if they are still there, then run `npx cap sync`. Capacitor's `npx cap spm-migration-assistant` does the CocoaPods removal for you.
 
 **Xcode can't fetch the uxcam-ios package**
 
