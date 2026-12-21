@@ -14,12 +14,13 @@ metadata:
 ---
 # Web SDK Performance & Data Usage
 
-This page explains how the UXCam Web SDK loads, records and uploads data, and what it costs your website in load time, CPU, memory and network. The numbers come from our own lab tests of Web SDK version 2.0.1.
+This page explains how the UXCam Web SDK loads, records and uploads data, and what it costs your website in load time, CPU, memory and network. The page-load numbers come from a lab test on December 18, 2026, with the live SDK. The other numbers come from our lab tests of Web SDK version 2.0.1. We also wrote about these tests on our blog. See [Does the UXCam Web SDK slow down your website? We measured it (2026)](https://uxcam.com/blog/web-sdk-performance/).
 
 <Callout icon="📘" theme="info">
   ### **In short**
 
-  * No measurable change to Core Web Vitals (LCP, CLS and INP)
+  * No change to CLS, INP or Total Blocking Time
+  * LCP can be about 0.1 s later on slow mobile connections, when a large image loads at the same time as the SDK
   * 62.7 KB on the first visit, cached after that
   * About 12 KB uploaded per minute on a typical page
   * About 1 MB of extra memory
@@ -51,27 +52,48 @@ Recording runs on the page's main thread. Flutter Web works differently. See [Fl
 
 ## Test Setup
 
-| Setting     | Value                                               |
-| :---------- | :-------------------------------------------------- |
-| Browser     | Chrome 153                                          |
-| CPU         | Slowed down 4x (Lighthouse's default for mobile)    |
-| Network     | Slow 4G: 1.5 Mbps down, 0.7 Mbps up, 560 ms latency |
-| Test page   | A product listing page built for the test           |
-| SDK version | 2.0.1                                               |
-| Date        | December 2026                                       |
+| Setting          | Page load test                                                                                                            | Other tests                               |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------- |
+| Browser          | Chrome 153                                                                                                                | Chrome 153                                |
+| Mobile profile   | CPU slowed down 4x, Slow 4G (1.5 Mbps down, 0.7 Mbps up, 560 ms latency)                                                  | Same                                      |
+| Desktop profile  | Full-speed CPU, no network throttling                                                                                     | Not run                                   |
+| Test page        | Product page with a 35 KB external stylesheet, a 168 KB hero image and a deferred app script that builds 60 product cards | A product listing page built for the test |
+| Snippet position | Before `</head>`, as the install guide says (end of `<body>` tested too)                                                  | End of `<body>`                           |
+| SDK version      | Live production SDK                                                                                                       | 2.0.1                                     |
+| Date             | December 18, 2026                                                                                                         | December 2, 2026                          |
 
 ## Page Load
 
-Median of 20 page loads each.
+Median of 30 cold page loads per setup (fresh browser profile, empty cache), run in random order. As a control, the page was also loaded without the SDK a second time. The two no-SDK setups gave the same median, with a 95% range within ±4 ms, so smaller differences are noise.
 
-| Metric                   | Without UXCam | With UXCam |
-| :----------------------- | :------------ | :--------- |
-| First Contentful Paint   | 616 ms        | 612 ms     |
-| Largest Contentful Paint | 616 ms        | 612 ms     |
-| Cumulative Layout Shift  | 0             | 0          |
-| Total Blocking Time      | 0 ms          | 0 ms       |
+### Mobile (slow 4G, CPU slowed down 4x)
 
-The 4 ms gap is normal run-to-run variation, not a speed-up. On slow 4G, the `load` event fires about 0.66 s later with the SDK. Nothing on screen waits for it.
+| Metric                   | Without UXCam | With UXCam | Difference          |
+| :----------------------- | :------------ | :--------- | :------------------ |
+| First Contentful Paint   | 1,900 ms      | 1,906 ms   | +6 ms, within noise |
+| Largest Contentful Paint | 3,212 ms      | 3,312 ms   | +100 ms (+3%)       |
+| Cumulative Layout Shift  | 0             | 0          | None                |
+| Total Blocking Time      | 15 ms         | 15 ms      | None                |
+| `load` event             | 3,208 ms      | 3,313 ms   | +105 ms             |
+
+### Desktop (no throttling)
+
+| Metric                   | Without UXCam | With UXCam | Difference          |
+| :----------------------- | :------------ | :--------- | :------------------ |
+| First Contentful Paint   | 24 ms         | 28 ms      | +4 ms, within noise |
+| Largest Contentful Paint | 24 ms         | 28 ms      | +4 ms, within noise |
+| Total Blocking Time      | 0 ms          | 0 ms       | None                |
+| `load` event             | 72 ms         | 164 ms     | +93 ms              |
+
+### Why LCP Moves on Slow Mobile
+
+On slow 4G, every file on the page shares about 1.5 Mbps. The SDK entry file (`index.js`, about 20 KB) starts downloading at first paint, while the 168 KB hero image is still arriving, so the image finishes about 0.1 s later. 20 KB takes about 0.11 s at that speed, which matches the delay. Total Blocking Time didn't change, so the cost is network time. Moving the snippet to the end of `<body>` gave the same result.
+
+* On fast connections there's no visible change.
+* Pages whose LCP element is text probably see no delay. This wasn't tested.
+* Repeat visits with the SDK cached probably see no delay. One desktop check showed none, but this wasn't tested on mobile.
+
+The `load` event fires later because the browser waits for the SDK's files. Nothing on screen waits for it, but real-user monitoring that measures page load with this event will show the increase.
 
 ## During a Session
 
@@ -149,6 +171,8 @@ The test results on this page don't cover Flutter Web.
 * Timings were measured in Chrome only. Safari and Firefox were checked for recording, not for timings.
 * The test page is a lab page. How much your website uploads depends on its content.
 * Flutter Web isn't covered.
+* Page-load results come from one test page. Data from real visitors, low-end phones and repeat visits on mobile wasn't checked.
+* Network and error capture were turned off during the tests.
 
 ## Related
 
