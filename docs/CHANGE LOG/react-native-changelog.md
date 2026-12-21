@@ -20,7 +20,7 @@ metadata:
 * Added automatic screen tagging for React Navigation, Expo Router, and Wix Navigation — screen names are captured immediately and manual tags are attributed to the currently focused route.
 * Improved tracking of nested and remounted navigation trees, including correct attribution for popups and container swaps.
 * iOS installs through CocoaPods or Swift Package Manager. With CocoaPods, `pod install` downloads the UXCam iOS SDK from the [uxcam-ios](https://github.com/uxcam/uxcam-ios/releases) GitHub release and checks its checksum. React Native 0.89+ apps in SwiftPM mode use the Swift package. See [iOS setup](/docs/react-native#ios-setup).
-* **iOS 15.0 or later is required.** When upgrading from 6.0.x, remove any `pod 'UXCam'` line from your Podfile.
+* **iOS 15.0 or later is required** (15.1 with Swift Package Manager). If your app must support iOS versions below 15, stay on 6.0.27. When upgrading from 6.0.x, remove any `pod 'UXCam'` line from your Podfile.
 * iOS: fixed `optOutOfVideoRecording()`.
 * Fixed an issue where calling `resumeShortBreakForAnotherApp` threw an error.
 * Updated iOS SDK to 3.13.1 and Android SDK to 3.14.0
