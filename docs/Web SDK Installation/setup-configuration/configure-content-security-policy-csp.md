@@ -91,4 +91,4 @@ Allow uxcam.com subdomains at any depth, or add this entry based on your app's r
 
 If US: `*.us.verifysession.uxcam.com`<br />If EU: \*`.eu.verifysession.uxcam.com`
 
-Also allow the other hosts for your region listed here: If you can't use wildcards.&#x20;
+Also allow the other hosts for your region listed here: [If you can't use wildcards. ](https://developer.uxcam.com/docs/configure-content-security-policy-csp#cant-use-wildcards)
