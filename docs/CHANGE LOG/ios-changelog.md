@@ -14,6 +14,14 @@ metadata:
 ---
 # UXCam iOS Changelog
 
+### V. 3.13.2 - December 23, 2026
+
+* Fixed: React Native screen names and screen-name masks now follow navigation — they move to the new screen instead of staying on the previous one.
+* Fixed: Offline sessions recorded with SDK 3.8.2 or older are no longer deleted when the app is updated.
+* Fixed: App logs now retain the newest entries when the log limit is reached, in both live and recovered sessions.
+* Fixed: A screen masked by name no longer loses its mask while a partial sheet is open over it.
+* Fixed: Several session lifecycle issues — `startNewSession` now records correctly after a background close, opt-out consent is respected across App Group hosts, and a cleared user identity no longer reappears on the next session.
+* Fixed: Network deny rules now match by host and path. Recording events and screens uses safer locking to prevent potential delays.
 ### V. 3.13.1 - December 11, 2026
 
 * Fixed: A build error that prevented Swift apps from compiling when using Xcode 26.2 or 26.3. No SDK behaviour changes.
