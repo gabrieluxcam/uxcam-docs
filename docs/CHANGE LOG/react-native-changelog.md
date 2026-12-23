@@ -15,6 +15,10 @@ metadata:
 
 <br />
 
+### V. 6.1.1 - December 23, 2026
+
+* Updated iOS SDK to 3.13.2.
+* Added compatibility for building with React Native 0.65 to 0.68 using the old architecture.
 ### V. 6.1.0 - December 17, 2026
 
 * Added automatic screen tagging for React Navigation, Expo Router, and Wix Navigation — screen names are captured immediately and manual tags are attributed to the currently focused route.
