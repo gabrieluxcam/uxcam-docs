@@ -23,6 +23,11 @@ next:
 
 ### Recent Releases
 
+#### V. 6.1.1 - December 23, 2026
+* iOS: fixed screen names, and masks set by screen name, staying on the previous screen after navigation
+* iOS: fixed `startNewSession` after a session closes in the background, opt-out handling, and a cleared user identity returning on the next session
+* Updated iOS SDK to 3.13.2
+
 #### V. 6.1.0 - December 17, 2026
 * Added automatic screen tagging for React Navigation, Expo Router, and Wix Navigation
 * iOS installs through CocoaPods or Swift Package Manager. See [iOS setup](/docs/react-native#ios-setup)
