@@ -13,6 +13,13 @@ next:
 ---
 <br />
 
+### V. 3.0.1 - December 24, 2026
+
+* Updated iOS SDK to 3.13.2.
+* Fixed an issue where occlusion masks appeared on screens covered by an opaque route.
+* Improved screen name tracking for apps with multiple navigators.
+* Fixed incorrect screen naming when navigating away from a screen.
+* Custom screen names are now preserved correctly when navigating back.
 ### V. 3.0.0 - December 15, 2026
 
 * Updated the bundled iOS and Android SDKs.
