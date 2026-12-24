@@ -178,7 +178,7 @@ UXCam checks the element, then each of its parents in turn. The first one it fin
 #### Sensitive input fields
 
 - **Always masked:** password fields, hidden fields, and fields whose name or autocomplete contains `password` or `cc-`. No `unmask` can show them.
-- **Masked unless you target the field:** email, phone and number fields, and fields whose name or autocomplete suggests an email, phone number or address. They stay masked inside an unmasked area. To show one, unmask the field itself:
+- **Masked unless you target the field:** email, phone and number fields, fields whose name or autocomplete contains `email` or `phone`, and fields whose autocomplete contains `address`. A field where only the name contains `address` is not masked automatically. They stay masked inside an unmasked area. To show one, unmask the field itself:
 
 ```javascript
 occlusion: {
