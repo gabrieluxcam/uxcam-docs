@@ -37,7 +37,7 @@ Need consent before recording? Start the SDK once the user agrees, or use the op
 
 In mobile apps, the SDK uploads each session when the app goes to the background. New sessions show up in UXCam within about 10 minutes, and a failed upload is retried with the next session.
 
-On websites, the SDK sends each session when the visitor leaves the page or closes the tab, so a tab left open delays the upload. New sessions show up about 30 seconds after the upload. Both SDKs send data over encrypted connections.
+On websites, the SDK sends the recording in small parts while the visitor is on the page, at least every 30 seconds. New sessions show up about 30 seconds after the upload. Both SDKs send data over encrypted connections.
 
 Testing your integration? In a mobile app, send the app to the background before you stop it in Xcode or Android Studio. On a website, use a regular browser with ad blockers off, because headless browsers don't record. If your site has a Content Security Policy, allow https\://_.uxcam.com and wss\://_.uxcam.com. If you limit recording to certain domains, test on one of them, because localhost can't be added.
 
