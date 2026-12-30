@@ -43,3 +43,19 @@ Sets multiple user properties.
 ```javascript
 uxc.setUserProperties({ name: "John", age: 30 });
 ```
+
+### How long values are kept
+
+The user identity and user properties are saved in the browser and added to every later session, including after a page reload. They are kept per origin, so `www.example.com` and `shop.example.com` don't share them.
+
+Clear them when a user logs out. End the session first, so it stays linked to that user:
+
+```javascript
+uxc.stopSession();
+uxc.setUserIdentity('');            // clear the identity
+uxc.setUserProperty('plan', null);  // remove a property
+uxc.startNewSession();
+```
+
+* Use at most 20 user properties, including the identity.
+* `uxc.optOutOverall()` deletes the saved values. See [Control Recording](/docs/control-recording-web).
