@@ -17,18 +17,52 @@ metadata:
 | `uxc.optInOverallStatus()` | `false` if the visitor opted out, otherwise `true` |
 | `uxc.sessionStatus()` | Tells you what the SDK is doing now |
 
-## Before you start
+## Update your snippet
 
-Add these lines to the `window.uxc` object in your [snippet](/docs/html-code-snippet), after `setUserProperties`. They let you make the calls before the SDK has loaded. `uxc.optInOverallStatus()` works only after it has loaded.
+Replace the UXCam snippet on your site with this one. It adds the recording controls, so you can call them at any time, even while the SDK is still loading.
 
-```javascript
-startNewSession: function() { this.__t.push(['startNewSession']); },
-stopSession: function() { this.__t.push(['stopSession']); },
-pauseScreenRecording: function() { this.__t.push(['pauseScreenRecording']); },
-resumeScreenRecording: function() { this.__t.push(['resumeScreenRecording']); },
-optOutOverall: function() { this.__t.push(['optOutOverall']); },
-optInOverall: function() { this.__t.push(['optInOverall']); },
-sessionStatus: function() { return 'not_recording'; },
+Keep your own app key and settings in the last line.
+
+```html
+<script type="text/javascript" defer="">
+(function(appKey, opts) {
+    window.uxc = {
+        __t: [],
+        __ak: appKey,
+        __o: opts,
+        event: function(n, p) {
+            this.__t.push(['event', n, p]);
+        },
+        setUserIdentity: function(i) {
+            this.__t.push(['setUserIdentity', i]);
+        },
+        setUserProperty: function(k, v) {
+            this.__t.push(['setUserProperty', k, v]);
+        },
+        setUserProperties: function(p) {
+            this.__t.push(['setUserProperties', p]);
+        },
+
+        // Recording controls
+        startNewSession: function() { this.__t.push(['startNewSession']); },
+        stopSession: function() { this.__t.push(['stopSession']); },
+        pauseScreenRecording: function() { this.__t.push(['pauseScreenRecording']); },
+        resumeScreenRecording: function() { this.__t.push(['resumeScreenRecording']); },
+        optOutOverall: function() { this.__t.push(['optOutOverall']); },
+        optInOverall: function() { this.__t.push(['optInOverall']); },
+        sessionStatus: function() { return 'not_recording'; },
+    };
+    var head = document.getElementsByTagName('head')[0];
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = '//websdk-recording.uxcam.com/index.js';
+    script.async = true;
+    script.defer = true;
+    script.id = 'uxcam-web-sdk';
+    script.crossOrigin = 'anonymous';
+    head.appendChild(script);
+})('Your_App_Key', {});
+</script>
 ```
 
 ## Start a new session
@@ -70,6 +104,7 @@ function onAccept() { uxc.optInOverall(); }
 ```
 
 * Visitors are opted in by default.
+* `uxc.optInOverallStatus()` tells you the current choice. Call it after the SDK has loaded.
 * Opting out stops recording at once. Data uploaded before the call may still appear in your dashboard.
 * Opting in starts a new session right away if the visitor had opted out.
 * The choice is saved in the browser for the current origin. `www.example.com` and `shop.example.com` each need their own call.
