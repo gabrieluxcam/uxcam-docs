@@ -20,6 +20,7 @@ This guide provides an overview of the UXCam Web SDK’s key features and config
 | <strong>7 ★</strong> | <strong>Enable Iframe Recording </strong>  <a href="/docs/iframe-recording">Jump →</a>                        | Capture user interactions inside iframes   |
 | <strong>8 ★</strong> | <strong>Enable Shadow DOM Recording </strong>  <a href="/docs/shadow-dom-recording">Jump →</a>                        | Capture Web Components in replays          |
 | <strong>9 ★</strong> | <strong>Manage SDK Logs </strong>  <a href="/docs/sdk-logs">Jump →</a>                        | Silence SDK console output                  |
-| <strong>10 ★</strong> | <strong>Abort a Session </strong>  <a href="/docs/abort-session">Jump →</a>                        | Stop recording and discard the current session |
+| <strong>10 ★</strong> | <strong>Control Recording </strong>  <a href="/docs/control-recording-web">Jump →</a>                        | Start, pause, resume or opt out of recording |
+| <strong>11 ★</strong> | <strong>Abort a Session </strong>  <a href="/docs/abort-session">Jump →</a>                        | Stop recording and discard the current session |
 
 <GitHubCallout type="note">★ **Refer to optional steps**. Ship steps 1-4, to get the most value out of UXCam</GitHubCallout>

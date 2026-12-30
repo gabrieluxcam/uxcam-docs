@@ -9,5 +9,6 @@
 - sdk-logs
 - configure-content-security-policy-csp
 - define-app-version-optional
+- control-recording-web
 - abort-session
 - example
